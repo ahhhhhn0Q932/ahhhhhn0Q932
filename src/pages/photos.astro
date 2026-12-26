@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { withBase } from '../utils/path';
+---
+
+<BaseLayout title="精选图片" description="校园与足迹实拍记录，以及收藏的精选图片" activeNav="photos">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">精选图片</h1>
+      <p class="page-desc">一半是自己拍下的校园与足迹，一半是收藏的壁纸与画面。点击任意一张可看大图与背景介绍。</p>
+    </div>
+    <a class="btn" href={withBase('/')}>← 返回主页</a>
+  </div>
+
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <a class="btn" href="#campus">📸 校园与足迹</a>
+    <a class="btn" href="#photos">📷 精选图集</a>
+  </div>
+
+  <PhotoGallery />
+</BaseLayout>
