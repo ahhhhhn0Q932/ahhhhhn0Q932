@@ -9,9 +9,6 @@
     "build": "node scripts/sync-assets.mjs && astro build",
     "preview": "astro preview"
   },
-  "devDependencies": {
-    "esbuild": "^0.25.12"
-  },
   "dependencies": {
     "@astrojs/rss": "^4.0.13",
     "@astrojs/sitemap": "^3.6.0",
