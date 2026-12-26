@@ -4,9 +4,10 @@ import { withBase } from '../utils/path';
 ---
 
 <div class="section-head" id="photos" style="scroll-margin-top:90px">
-  <h2>📷 摄影</h2>
-  <span class="muted small">{photosCfg._hasReal ? '点击照片查看大图' : '示例占位图（上传照片后自动替换）'}</span>
+  <h2>📷 精选图片</h2>
+  <span class="muted small">{photosCfg._hasReal ? `${photosCfg.items.length} 张 · 点击看大图` : '暂无精选图片'}</span>
 </div>
+<p class="muted small" style="margin:-6px 0 14px">实拍、游戏截图、插画和收藏的壁纸——随手挑出来的一些画面。</p>
 
 <div class="photo-grid">
   {photosCfg.items.map((ph) => (

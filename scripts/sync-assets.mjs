@@ -147,27 +147,14 @@ if (userTracks.length > 0) {
 fs.mkdirSync(path.join(root, 'src', 'data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'src', 'data', 'playlist.json'), JSON.stringify(playlist, null, 2) + '\n');
 
-// ---------- 2. 自动补充摄影列表 ----------
+// ---------- 2. 精选图片（手动精选模式：只展示 photos.json 的 items 列表） ----------
 const photosDir = path.join(root, 'public', 'photos');
 fs.mkdirSync(photosDir, { recursive: true });
 const photoCfgPath = path.join(root, 'src', 'data', 'photos.json');
 const photoCfg = JSON.parse(fs.readFileSync(photoCfgPath, 'utf8'));
-const known = new Set(photoCfg.items.map((i) => i.file));
-const realFiles = fs
-  .readdirSync(photosDir)
-  .filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f) && !f.startsWith('_sample-'));
-if (realFiles.length > 0) {
-  // 一旦有真实照片，自动清掉示例占位图
-  photoCfg.items = photoCfg.items.filter((i) => !i.file.startsWith('_sample-'));
-  for (const f of realFiles.sort().reverse()) {
-    if (!known.has(f)) {
-      photoCfg.items.push({ file: f, caption: f.replace(/\.[^.]+$/, '') });
-    }
-  }
-  photoCfg._hasReal = true;
-} else {
-  photoCfg._hasReal = false;
-}
+// 过滤掉文件已被删掉的条目，保持 items 顺序即展示顺序
+photoCfg.items = (photoCfg.items || []).filter((i) => fs.existsSync(path.join(photosDir, i.file)));
+photoCfg._hasReal = photoCfg.items.length > 0;
 fs.writeFileSync(photoCfgPath, JSON.stringify(photoCfg, null, 2) + '\n');
 
 // ---------- 3. 自托管 KaTeX ----------

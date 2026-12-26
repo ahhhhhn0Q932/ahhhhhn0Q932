@@ -1,22 +1,33 @@
 {
-  "note": "把摄影作品放到 public/photos/ 目录下（jpg/png/webp），下面 list 里按文件名配文案；也可以直接运行构建脚本自动补充新照片文件名。",
+  "note": "精选模式：只有列在 items 里的图片才会显示在作品栏「精选图片」中，public/photos/ 里其它未列出的文件不会自动展示。",
   "items": [
     {
-      "file": "_sample-1.svg",
-      "caption": "示例占位图 1 · 远山暮色（请替换为 public/photos/ 下你的摄影作品，并修改这里的文案）"
+      "file": "su-flare.webp",
+      "caption": "晴空之下，战机掠过翼尖拖出的白烟（实拍）"
     },
     {
-      "file": "_sample-2.svg",
-      "caption": "示例占位图 2 · 云海与光（示例图，非本人拍摄）"
+      "file": "mc-monument.webp",
+      "caption": "Minecraft 服务器合照 · 纪念碑前，大家都是方块世界里的旅人"
     },
     {
-      "file": "_sample-3.svg",
-      "caption": "示例占位图 3 · 晴空天际线（示例图，非本人拍摄）"
+      "file": "cs2-trophy.webp",
+      "caption": "CS2 捧杯时刻 · 漫天金雨（图源：HLTV）"
     },
     {
-      "file": "_sample-4.svg",
-      "caption": "示例占位图 4 · 星夜微光（示例图，非本人拍摄）"
+      "file": "lec-trophy.webp",
+      "caption": "勒克莱尔与金色奖杯 · Forza Ferrari"
+    },
+    {
+      "file": "endfield-sky.webp",
+      "caption": "晴空与飞行器 · 《明日方舟：终末地》同人插画"
+    },
+    {
+      "file": "niko-autumn.webp",
+      "caption": "NiKo · 秋风吹过赛场的那一阵风（插画）"
+    },
+    {
+      "file": "keeper-save.webp",
+      "caption": "门线前的一跃 · 足球比赛里门将最燃的瞬间"
     }
-  ],
-  "_hasReal": false
+  ]
 }
