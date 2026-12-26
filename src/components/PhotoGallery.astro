@@ -1,0 +1,61 @@
+---
+import photosCfg from '../data/photos.json';
+import { withBase } from '../utils/path';
+---
+
+<div class="section-head" id="photos" style="scroll-margin-top:90px">
+  <h2>📷 摄影</h2>
+  <span class="muted small">{photosCfg._hasReal ? '点击照片查看大图' : '示例占位图（上传照片后自动替换）'}</span>
+</div>
+
+<div class="photo-grid">
+  {photosCfg.items.map((ph) => (
+    <button
+      class="photo-item"
+      type="button"
+      data-full={withBase(`/photos/${ph.file}`)}
+      data-cap={ph.caption}
+    >
+      <img src={withBase(`/photos/${ph.file}`)} alt={ph.caption} loading="lazy" />
+      <div class="photo-cap">{ph.caption}</div>
+    </button>
+  ))}
+</div>
+
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="大图预览">
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const lb = document.getElementById('photoLightbox');
+    const img = document.getElementById('lightboxImg') as HTMLImageElement | null;
+    const cap = document.getElementById('lightboxCap');
+    if (!lb || !img || !cap) return;
+    document.querySelectorAll<HTMLElement>('.photo-item').forEach((item) => {
+      if (item.dataset.lbBound === '1') return;
+      item.dataset.lbBound = '1';
+      item.addEventListener('click', () => {
+        img.src = item.dataset.full || '';
+        img.alt = item.dataset.cap || '';
+        cap.textContent = item.dataset.cap || '';
+        lb.classList.add('open');
+      });
+    });
+    if (lb.dataset.lbBound !== '1') {
+      lb.dataset.lbBound = '1';
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || (e.target as HTMLElement).classList.contains('lightbox-inner')) lb.classList.remove('open');
+      });
+    }
+  });
+  if (!(window as any).__lbEscBound) {
+    (window as any).__lbEscBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('photoLightbox')?.classList.remove('open');
+    });
+  }
+</script>

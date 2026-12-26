@@ -5,7 +5,6 @@ import HobbyBubbles from '../components/HobbyBubbles.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import site from '../data/site.json';
 import projects from '../data/projects.json';
-import photosCfg from '../data/photos.json';
 import { withBase, formatDate } from '../utils/path';
 import { gitFirstCommitDate as gitDate } from '../utils/date';
 
@@ -63,29 +62,10 @@ function platformIcon(kind: string) {
   <!-- 作品栏精选（部分展示，点击进入独立作品页） -->
   <div class="section-head">
     <h2>🛠 作品栏</h2>
-    <a class="section-more" href={withBase('/works/')}>查看全部作品 →</a>
+    <a class="section-more" href={withBase('/works/')}>查看全部作品（含摄影） →</a>
   </div>
   <div class="project-grid">
     {latestProjects.map((p) => <ProjectCard project={p} />)}
-  </div>
-
-  <!-- 摄影 -->
-  <div class="section-head">
-    <h2>📷 摄影</h2>
-    <span class="muted small">{photosCfg._hasReal ? '点击看大图' : '示例占位图（上传照片到 public/photos 后自动替换）'}</span>
-  </div>
-  <div class="photo-grid">
-    {photosCfg.items.map((ph) => (
-      <button
-        class="photo-item"
-        type="button"
-        data-full={withBase(`/photos/${ph.file}`)}
-        data-cap={ph.caption}
-      >
-        <img src={withBase(`/photos/${ph.file}`)} alt={ph.caption} loading="lazy" />
-        <div class="photo-cap">{ph.caption}</div>
-      </button>
-    ))}
   </div>
 
   <!-- 最近文章 -->
@@ -105,35 +85,4 @@ function platformIcon(kind: string) {
       );
     })}
   </div>
-
-  <!-- 摄影灯箱 -->
-  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="大图预览">
-    <div class="lightbox-inner">
-      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-      <div class="lightbox-cap" id="lightboxCap"></div>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener('astro:page-load', () => {
-      const lb = document.getElementById('photoLightbox');
-      const img = document.getElementById('lightboxImg') as HTMLImageElement | null;
-      const cap = document.getElementById('lightboxCap');
-      if (!lb || !img || !cap) return;
-      document.querySelectorAll<HTMLElement>('.photo-item').forEach((item) => {
-        if (item.dataset.lbBound === '1') return;
-        item.dataset.lbBound = '1';
-        item.addEventListener('click', () => {
-          img.src = item.dataset.full || '';
-          img.alt = item.dataset.cap || '';
-          cap.textContent = item.dataset.cap || '';
-          lb.classList.add('open');
-        });
-      });
-      lb.onclick = () => lb.classList.remove('open');
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') document.getElementById('photoLightbox')?.classList.remove('open');
-    });
-  </script>
 </BaseLayout>

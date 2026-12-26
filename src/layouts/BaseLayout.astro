@@ -88,7 +88,7 @@ const navHTML = navItems
     <ClientRouter />
   </head>
   <body data-has-toc={toc ? '1' : '0'} data-base={import.meta.env.BASE_URL}>
-    <div class="wallpaper" aria-hidden="true"></div>
+    <div class="wallpaper" id="siteWallpaper" data-light={withBase('/wallpaper-light.jpg')} data-dark={withBase('/wallpaper-dark.jpg')} style={`background-image: url('${withBase('/wallpaper-light.jpg')}')`} aria-hidden="true"></div>
 
     <!-- 窄屏顶栏 -->
     <header class="topbar mica">
@@ -166,7 +166,11 @@ const navHTML = navItems
         function applyTheme(dark) {
           document.documentElement.dataset.theme = dark ? 'dark' : 'light';
           try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+          var wp = document.getElementById('siteWallpaper');
+          if (wp) wp.style.backgroundImage = "url('" + (dark ? wp.getAttribute('data-dark') : wp.getAttribute('data-light')) + "')";
         }
+        // 首屏同步一次壁纸
+        applyTheme(document.documentElement.dataset.theme === 'dark');
         document.addEventListener('click', function (e) {
           var t = e.target.closest && e.target.closest('#themeBtnMobile, #themeBtnDesktop, #themeBtnDrawer');
           if (t) applyTheme(document.documentElement.dataset.theme !== 'dark');

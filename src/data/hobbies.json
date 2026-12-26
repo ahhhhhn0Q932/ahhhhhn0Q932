@@ -91,12 +91,12 @@
   },
   {
     "id": "f1",
-    "label": "F1",
+    "label": "F1 · 法拉利",
     "category": "赛事",
-    "icon": "/hobbies/f1.png",
-    "color": "#e10600",
-    "size": 48,
-    "summary": "F1 世界一级方程式锦标赛。空气动力学、进站策略和轮胎管理的较量。"
+    "icon": "/hobbies/ferrari.png",
+    "color": "#dc0000",
+    "size": 52,
+    "summary": "法拉利车队（Scuderia Ferrari）铁佛寺（Tifosi）。黄色跃马盾徽，Forza Ferrari！看 F1 最大的乐趣之一就是给法拉利加油。"
   },
   {
     "id": "aerospace",
