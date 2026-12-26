@@ -1220,3 +1220,48 @@ img {
 @media (min-width: 861px) {
   .mp-fs-tab { display: none; }
 }
+
+/* ---------- 播放器三层进度条（底灰 + 缓存浅蓝 + 已播放亮蓝） ---------- */
+.mp-prog-wrap {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  margin: 4px 0 2px;
+}
+.mp-prog-wrap::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--border-line);
+}
+.mp-fs-progress-wrap .mp-prog-wrap::before {
+  background: rgba(255, 255, 255, 0.2);
+}
+.mp-prog-buf, .mp-prog-fill {
+  position: absolute;
+  left: 0;
+  height: 5px;
+  width: 0%;
+  border-radius: 5px;
+  pointer-events: none;
+  transition: width 0.18s linear;
+}
+.mp-prog-buf {
+  background: rgba(96, 165, 250, 0.38);
+}
+.mp-prog-fill {
+  background: var(--accent);
+}
+.mp-fs-progress-wrap .mp-prog-buf { background: rgba(147, 197, 253, 0.38); }
+.mp-fs-progress-wrap .mp-prog-fill { background: #3b82f6; }
+.mp-prog-input {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  margin: 0 !important;
+  height: 20px !important;
+}

@@ -33,7 +33,11 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
   </div>
 
   <div class="player-detail">
-    <input class="player-progress" id="mpProgress" type="range" min="0" max="1000" value="0" aria-label="播放进度" />
+    <div class="mp-prog-wrap">
+      <div class="mp-prog-buf" id="mpBufferBar"></div>
+      <div class="mp-prog-fill" id="mpPlayedBar"></div>
+      <input class="player-progress mp-prog-input" id="mpProgress" type="range" min="0" max="1000" value="0" aria-label="播放进度" />
+    </div>
     <div class="player-times"><span id="mpCur">0:00</span><span id="mpDur">0:00</span></div>
     <div class="player-controls">
       <div class="player-volume" title="音量">
@@ -90,7 +94,11 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
         </div>
 
         <div class="mp-fs-progress-wrap">
-          <input class="player-progress" id="mpFsProgress" type="range" min="0" max="1000" value="0" aria-label="全屏播放进度" />
+          <div class="mp-prog-wrap">
+            <div class="mp-prog-buf" id="mpFsBufferBar"></div>
+            <div class="mp-prog-fill" id="mpFsPlayedBar"></div>
+            <input class="player-progress mp-prog-input" id="mpFsProgress" type="range" min="0" max="1000" value="0" aria-label="全屏播放进度" />
+          </div>
           <div class="player-times"><span id="mpFsCur">0:00</span><span id="mpFsDur">0:00</span></div>
         </div>
 
@@ -163,6 +171,8 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     var curEl = document.getElementById('mpCur');
     var durEl = document.getElementById('mpDur');
     var vol = document.getElementById('mpVolume');
+    var bufBar = document.getElementById('mpBufferBar');
+    var playedBar = document.getElementById('mpPlayedBar');
     var listBox = document.getElementById('mpList');
     var listBtn = document.getElementById('mpListBtn');
     var toggleList = document.getElementById('mpToggleList');
@@ -185,6 +195,9 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     var fsPrev = document.getElementById('mpFsPrev');
     var fsNext = document.getElementById('mpFsNext');
     var fsVol = document.getElementById('mpFsVolume');
+    var fsBufBar = document.getElementById('mpFsBufferBar');
+    var fsPlayedBar = document.getElementById('mpFsPlayedBar');
+    var lastBufPct = -1;
     var fsMode = document.getElementById('mpFsMode');
     var fsLyrics = document.getElementById('mpFsLyrics');
     var fsLyricsBox = document.getElementById('mpFsLyricsBox');
@@ -299,6 +312,9 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       artist.textContent = t.artist;
       prog.value = 0;
       curEl.textContent = '0:00';
+      if (bufBar) bufBar.style.width = '0%';
+      if (playedBar) playedBar.style.width = '0%';
+      lastBufPct = -1;
       box.querySelectorAll('.pl-item').forEach(function (el, k) {
         el.classList.toggle('active', k === index);
       });
@@ -312,6 +328,8 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
         fsAlbum.textContent = t.album || '';
         fsProg.value = 0;
         fsCur.textContent = '0:00';
+        if (fsBufBar) fsBufBar.style.width = '0%';
+        if (fsPlayedBar) fsPlayedBar.style.width = '0%';
         fsDur.textContent = t.duration ? fmt(t.duration) : '0:00';
       }
       if (fsListBox) {
@@ -441,15 +459,48 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       var nextIdx = loopMode === 'shuffle' ? pickRandomNext() : (index + 1) % tracks.length;
       playTrackAt(nextIdx);
     });
+    function updateBuffer() {
+      if (!audio.duration || !isFinite(audio.duration)) return;
+      var end = 0;
+      try {
+        var ranges = audio.buffered;
+        for (var i = 0; i < ranges.length; i++) {
+          if (ranges.start(i) <= audio.currentTime + 0.5 && ranges.end(i) > end) {
+            end = ranges.end(i);
+          }
+        }
+        // 如果当前播放点超出所有缓存段（比如拖动了进度），找覆盖它的或最大的已下载区间
+        if (end <= audio.currentTime && ranges.length > 0) {
+          end = ranges.end(ranges.length - 1);
+        }
+      } catch (e) {}
+      var pct = Math.max(0, Math.min(100, (end / audio.duration) * 100));
+      if (bufBar) bufBar.style.width = pct.toFixed(2) + '%';
+      if (fsBufBar) fsBufBar.style.width = pct.toFixed(2) + '%';
+      var rounded = Math.round(pct);
+      if (rounded !== lastBufPct) {
+        lastBufPct = rounded;
+        var tip = '已缓存 ' + rounded + '%';
+        prog.title = tip; fsProg.title = tip;
+      }
+    }
+    audio.addEventListener('progress', updateBuffer);
+    audio.addEventListener('loadedmetadata', updateBuffer);
+    audio.addEventListener('durationchange', updateBuffer);
+    audio.addEventListener('canplaythrough', updateBuffer);
+
     audio.addEventListener('timeupdate', function () {
       if (audio.duration) {
         var v = Math.round((audio.currentTime / audio.duration) * 1000);
+        var playPct = (audio.currentTime / audio.duration * 100).toFixed(2) + '%';
         prog.value = v;
         curEl.textContent = fmt(audio.currentTime);
         durEl.textContent = fmt(audio.duration);
+        if (playedBar) playedBar.style.width = playPct;
         fsProg.value = v;
         fsCur.textContent = fmt(audio.currentTime);
         fsDur.textContent = fmt(audio.duration);
+        if (fsPlayedBar) fsPlayedBar.style.width = playPct;
       }
       syncLyricTime();
     });
