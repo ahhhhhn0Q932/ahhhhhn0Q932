@@ -135,6 +135,7 @@ const navHTML = navItems
         });
         document.addEventListener('astro:page-load', function () {
           window.__applyTheme(window.__getStoredTheme(), false);
+          document.querySelectorAll('.brand-sub').forEach(function (el) { el.textContent = '致力于打造新的朋友圈空间'; });
         });
       })();
     </script>
