@@ -1,0 +1,29 @@
+{
+  "name": "ahhhhhhn",
+  "avatar": "/avatar.webp",
+  "identity": [
+    "2027届在读高中生",
+    "南京师范大学附属中学学生"
+  ],
+  "bio": "喜欢写代码、折腾小玩意，也喜欢拍照、音乐和游戏。这里是我的个人介绍网站。",
+  "platforms": [
+    {
+      "label": "bilibili",
+      "display": "ahhhhhhn",
+      "url": "https://space.bilibili.com/1904932817",
+      "icon": "bilibili"
+    },
+    {
+      "label": "github",
+      "display": "ahhhhhhn0Q932",
+      "url": "https://github.com/ahhhhhn0Q932",
+      "icon": "github"
+    },
+    {
+      "label": "steam",
+      "display": "ahhhhhhn",
+      "url": "",
+      "icon": "steam"
+    }
+  ]
+}

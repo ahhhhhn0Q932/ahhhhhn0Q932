@@ -1,0 +1,22 @@
+{
+  "note": "把摄影作品放到 public/photos/ 目录下（jpg/png/webp），下面 list 里按文件名配文案；也可以直接运行构建脚本自动补充新照片文件名。",
+  "items": [
+    {
+      "file": "_sample-1.svg",
+      "caption": "示例占位图 1 · 远山暮色（请替换为 public/photos/ 下你的摄影作品，并修改这里的文案）"
+    },
+    {
+      "file": "_sample-2.svg",
+      "caption": "示例占位图 2 · 云海与光（示例图，非本人拍摄）"
+    },
+    {
+      "file": "_sample-3.svg",
+      "caption": "示例占位图 3 · 晴空天际线（示例图，非本人拍摄）"
+    },
+    {
+      "file": "_sample-4.svg",
+      "caption": "示例占位图 4 · 星夜微光（示例图，非本人拍摄）"
+    }
+  ],
+  "_hasReal": false
+}

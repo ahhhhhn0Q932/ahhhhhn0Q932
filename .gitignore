@@ -1,0 +1,13 @@
+# 依赖与构建产物（构建在云端 GitHub Actions 或本地 /tmp 执行）
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+
+# 构建脚本自动生成的临时示例音乐与封面
+public/music/_demo-*.wav
+public/music/covers/
+
+# 系统文件
+.DS_Store
+Thumbs.db

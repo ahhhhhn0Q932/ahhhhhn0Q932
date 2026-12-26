@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MusicPlayer from '../../components/MusicPlayer.astro';
+import playlist from '../../data/playlist.json';
+import resources from '../../data/resources.json';
+import { withBase } from '../../utils/path';
+---
+
+<BaseLayout title="资源" activeNav="resources">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">资源</h1>
+      <p class="page-desc">我想分享的资源、入口，以及好物推荐和音乐播放。</p>
+    </div>
+  </div>
+
+  <!-- 子栏目入口 -->
+  <div class="project-grid" style="margin-bottom:28px">
+    <a class="card entry-card" href={withBase('/goods/')} style="margin:0">
+      <div style="font-weight:650;font-size:17px">🎁 好物推荐</div>
+      <p class="entry-desc" style="margin-top:8px">以一篇篇小文章的方式推荐好物，支持 Markdown。</p>
+      <div class="section-more" style="margin-top:12px">去看看 →</div>
+    </a>
+    <div class="card">
+      <div style="font-weight:650;font-size:17px">🎵 音乐播放</div>
+      <p class="entry-desc" style="margin-top:8px">右下角悬浮播放器一直可用（切页不断歌），也可在这里看完整歌单。</p>
+      <a class="btn" href="#music" style="margin-top:12px">查看歌单 ↓</a>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>🔗 分享的资源与入口</h2></div>
+  <div class="project-grid">
+    {resources.map((r) => (
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:16.5px">{r.title}</strong>
+          <span class="badge">{r.tag}</span>
+        </div>
+        <p class="entry-desc" style="margin:10px 0 14px">{r.desc}</p>
+        <a class="btn btn-primary" href={r.url} target="_blank" rel="noopener noreferrer">前往 ↗</a>
+      </div>
+    ))}
+  </div>
+
+  <!-- 音乐歌单展示 -->
+  <div class="section-head" id="music" style="scroll-margin-top:90px"><h2>🎵 音乐歌单</h2><span class="muted small">共 {playlist.length} 首</span></div>
+  <div class="card">
+    <p class="muted small" style="margin-top:0">
+      在仓库的 <code>public/music/</code> 放入 <code>.mp3</code> 文件并 push，网站会自动读取歌名、歌手和歌曲封面生成播放器歌单（支持 ID3 封面）。当前共 {playlist.length} 首，点击右侧悬浮播放器播放或展开歌单。
+    </p>
+    <div class="entry-list" style="gap:8px">
+      {playlist.map((t, i) => (
+        <div class="track-row" data-track-index={i} style="display:flex;align-items:center;gap:14px;padding:10px;border-radius:10px;background:var(--surface-subtle);cursor:pointer">
+          <img src={t.cover} alt="封面" width="48" height="48" style="border-radius:8px;object-fit:cover" loading="lazy" />
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{t.title}</div>
+            <div class="muted small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{t.artist}{t.album ? ` · ${t.album}` : ''}</div>
+          </div>
+          <span class="badge">点击播放</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll<HTMLElement>('.track-row').forEach((row) => {
+        if (row.dataset.bound === '1') return;
+        row.dataset.bound = '1';
+        row.addEventListener('click', () => {
+          const idx = parseInt(row.dataset.trackIndex || '0', 10);
+          const playerBox = document.getElementById('globalPlayer');
+          const btn = document.querySelector<HTMLElement>(`#mpList .pl-item[data-index="${idx}"]`);
+          btn?.click();
+          // 点击播放后展开播放器面板展示封面
+          playerBox?.classList.remove('collapsed');
+        });
+      });
+    });
+  </script>
+</BaseLayout>

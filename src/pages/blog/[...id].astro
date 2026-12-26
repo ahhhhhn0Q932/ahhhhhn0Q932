@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
+import { withBase } from '../../utils/path';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { headings } = await import('astro:content').then(async (m) => m.render(entry));
+---
+
+<ArticleView
+  entry={entry}
+  headings={headings}
+  activeNav="blog"
+  backHref={withBase('/blog/')}
+  backLabel="返回文章列表"
+/>

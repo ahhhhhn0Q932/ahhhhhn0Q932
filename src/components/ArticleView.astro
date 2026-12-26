@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildTocTree } from '../utils/toc';
+import { formatDate, withBase } from '../utils/path';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { gitFirstCommitDate } from '../utils/date';
+
+interface Props {
+  entry: CollectionEntry<'blog'> | CollectionEntry<'library'> | CollectionEntry<'goods'>;
+  headings: { depth: number; slug: string; text: string }[];
+  activeNav: string;
+  backHref: string;
+  backLabel: string;
+}
+
+const { entry, headings, activeNav, backHref, backLabel } = Astro.props;
+const tree = buildTocTree(headings);
+const hasToc = tree.length > 0;
+
+const renderNodes = (nodes: any[]): string =>
+  nodes
+    .map((n) => {
+      const children = n.children && n.children.length ? `<ul>${renderNodes(n.children)}</ul>` : '';
+      return `<li><a class="toc-link" href="#${n.slug}" data-toc-id="${n.slug}">${n.text}</a>${children}</li>`;
+    })
+    .join('');
+
+const tocHtml = `<ul class="toc-list">${renderNodes(tree)}</ul>`;
+
+const dateStr = entry.data.date
+  ? formatDate(entry.data.date)
+  : formatDate(gitFirstCommitDate(`src/content/${activeNav === 'library' ? 'library' : activeNav}/${entry.id}.md`));
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  activeNav={activeNav}
+  toc={hasToc}
+>
+  <div style="margin-bottom:14px">
+    <a class="small" href={backHref}>← {backLabel}</a>
+  </div>
+
+  <div class="article-layout">
+    <article class="article-body card">
+      <div class="entry-meta" style="margin-bottom:10px">
+        <span>📅 上传日期：{dateStr}</span>
+        {entry.data.tags.map((t) => <span class="badge">{t}</span>)}
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    {hasToc && (
+      <aside class="toc-aside mica desktop-toc" aria-label="文章大纲">
+        <p class="toc-title">≡ 文章大纲</p>
+        <div id="desktopTocBody">
+          <Fragment set:html={tocHtml} />
+        </div>
+      </aside>
+    )}
+  </div>
+
+  {!hasToc && <div id="desktopTocBody" style="display:none"></div>}
+
+  <script is:inline data-astro-rerun>
+    (function initTocSpy() {
+      var links = document.querySelectorAll('.toc-aside .toc-link');
+      if (window.__tocSpyHandler) {
+        document.removeEventListener('scroll', window.__tocSpyHandler);
+      }
+      function update() {
+        var current = '';
+        var headings = document.querySelectorAll('.prose h2[id], .prose h3[id], .prose h4[id]');
+        var map = {};
+        links.forEach(function (l) { map[l.getAttribute('data-toc-id')] = l; l.classList.remove('active'); });
+        headings.forEach(function (h) {
+          if (h.getBoundingClientRect().top <= 110) current = h.id;
+        });
+        if (current && map[current]) map[current].classList.add('active');
+      }
+      window.__tocSpyHandler = update;
+      document.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, formatDate } from '../../utils/path';
+import { gitFirstCommitDate } from '../../utils/date';
+
+const goods = (await getCollection('goods')).map((g) => {
+  const d = g.data.date || gitFirstCommitDate(`src/content/goods/${g.id}.md`) || new Date();
+  return { ...g, _date: d };
+}).sort((a, b) => b._date.getTime() - a._date.getTime());
+---
+
+<BaseLayout title="好物推荐" activeNav="goods">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">好物推荐</h1>
+      <p class="page-desc">用一篇小文章的方式推荐我喜欢、用着顺手的物件或工具。</p>
+    </div>
+    <a class="btn" href={withBase('/resources/')}>← 返回资源</a>
+  </div>
+
+  {goods.length === 0 ? (
+    <div class="card muted small">还没有推荐内容。把 `.md` 小文章放进 <code>src/content/goods/</code> 即可自动出现。</div>
+  ) : (
+    <div class="entry-list">
+      {goods.map((g) => (
+        <a class="card entry-card" href={withBase(`/goods/${g.id}/`)}>
+          <div class="entry-meta"><span>📅 {formatDate(g._date)}</span>{g.data.tags.map((t) => <span class="badge">{t}</span>)}</div>
+          <h2 class="entry-title">🎁 {g.data.title}</h2>
+          {g.data.description && <p class="entry-desc">{g.data.description}</p>}
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, formatDate } from '../../utils/path';
+import { gitFirstCommitDate } from '../../utils/date';
+
+const docs = (await getCollection('library')).map((p) => {
+  const d = p.data.date || gitFirstCommitDate(`src/content/library/${p.id}.md`) || new Date();
+  return { ...p, _date: d };
+}).sort((a, b) => b._date.getTime() - a._date.getTime());
+
+// 扫描 public/files/ 下的 PDF 静态资料
+function scanPdfs(dir: string, prefix = ''): { name: string; href: string }[] {
+  const full = path.join(dir, prefix);
+  if (!fs.existsSync(full)) return [];
+  const out: { name: string; href: string }[] = [];
+  for (const item of fs.readdirSync(full, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${item.name}` : item.name;
+    if (item.isDirectory()) out.push(...scanPdfs(dir, rel));
+    else if (item.name.toLowerCase().endsWith('.pdf')) {
+      const enc = rel.split('/').map(encodeURIComponent).join('/');
+      out.push({ name: item.name.replace(/\.pdf$/i, ''), href: withBase(`/files/${enc}`) });
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+}
+const pdfs = scanPdfs('public/files');
+---
+
+<BaseLayout title="资料库" activeNav="library">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">资料库</h1>
+      <p class="page-desc">静态资料合集：支持 Markdown 文章与 PDF 文件。PDF 建议同时保留「预览」和「下载」两种用法。</p>
+    </div>
+    <a class="btn" href={withBase('/blog/')}>← 返回文章</a>
+  </div>
+
+  <div class="section-head"><h2>📄 PDF 资料</h2><span class="muted small">放在 public/files/ 目录下自动出现</span></div>
+  {pdfs.length === 0 ? (
+    <div class="card muted small">
+      还没有 PDF 文件。把 PDF 放进仓库的 <code>public/files/</code> 文件夹，构建后会自动出现在这里，支持在线预览与下载。
+    </div>
+  ) : (
+    <div class="pdf-list">
+      {pdfs.map((p) => (
+        <div class="card">
+          <div style="font-weight:650;margin-bottom:8px">📕 {p.name}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn btn-primary" href={withBase(`/library/pdf/?src=${encodeURIComponent(p.href)}&name=${encodeURIComponent(p.name)}`)}>在线预览</a>
+            <a class="btn" href={p.href} target="_blank" rel="noopener noreferrer" download={p.name + '.pdf'}>下载 PDF</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <div class="section-head"><h2>📝 Markdown 资料</h2></div>
+  {docs.length === 0 ? (
+    <div class="card muted small">还没有 Markdown 资料。把 `.md` 放进 <code>src/content/library/</code> 即可。</div>
+  ) : (
+    <div class="entry-list">
+      {docs.map((d) => (
+        <a class="card entry-card" href={withBase(`/library/${d.id}/`)}>
+          <div class="entry-meta"><span>📅 {formatDate(d._date)}</span>{d.data.tags.map((t) => <span class="badge">{t}</span>)}</div>
+          <h3 class="entry-title">{d.data.title}</h3>
+          {d.data.description && <p class="entry-desc">{d.data.description}</p>}
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

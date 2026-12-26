@@ -1,0 +1,92 @@
+[
+  {
+    "id": "minecraft",
+    "label": "Minecraft",
+    "category": "游戏",
+    "icon": "mc",
+    "color": "#4caf50",
+    "size": 48,
+    "summary": "沙盒建造与生存探索。在方块世界里挖矿、盖建筑、做红石机关，自由度极高。"
+  },
+  {
+    "id": "cs2",
+    "label": "CS2",
+    "category": "游戏",
+    "icon": "cs",
+    "color": "#f59e0b",
+    "size": 44,
+    "summary": "反恐精英 2（Counter-Strike 2）。Valve 出品的 5v5 战术射击游戏，讲究枪法、道具与团队配合。"
+  },
+  {
+    "id": "arknights",
+    "label": "明日方舟",
+    "category": "游戏",
+    "icon": "ak",
+    "color": "#38bdf8",
+    "size": 48,
+    "summary": "鹰角网络出品的策略塔防游戏。指挥罗德岛干员，研究关卡站位与技能轴。"
+  },
+  {
+    "id": "endfield",
+    "label": "终末地",
+    "category": "游戏",
+    "icon": "ak",
+    "color": "#a3e635",
+    "size": 46,
+    "summary": "《明日方舟：终末地》。鹰角新作，3D 即时策略战斗 + 工厂基建，探索塔卫二。"
+  },
+  {
+    "id": "sfs",
+    "label": "航天模拟器",
+    "category": "游戏",
+    "icon": "sfs",
+    "color": "#818cf8",
+    "size": 48,
+    "summary": "Spaceflight Simulator（SFS）。自己拼装火箭、入轨变轨、月球火星着陆，真实的轨道力学。"
+  },
+  {
+    "id": "shapez",
+    "label": "异形工厂",
+    "category": "游戏",
+    "icon": "shapez",
+    "color": "#c084fc",
+    "size": 44,
+    "summary": "Shapez（异形工厂）。图形切割、旋转与堆叠的自动化工厂游戏，流水线越铺越上头。"
+  },
+  {
+    "id": "coding",
+    "label": "编程",
+    "category": "爱好",
+    "icon": "code",
+    "color": "#06b6d4",
+    "size": 46,
+    "summary": "写代码、做小工具。目前在用 C#/.NET 做 Project-Ladder 待办软件，平时也折腾网页和脚本。"
+  },
+  {
+    "id": "football",
+    "label": "足球",
+    "category": "运动",
+    "icon": "ball",
+    "color": "#22c55e",
+    "size": 36,
+    "summary": "踢足球。跑起来出出汗，换换脑子。"
+  },
+  {
+    "id": "running",
+    "label": "跑步",
+    "category": "运动",
+    "icon": "run",
+    "color": "#f97316",
+    "size": 36,
+    "summary": "跑步。最简单的放松方式，一圈一圈把节奏找回来。"
+  },
+  {
+    "id": "f1",
+    "label": "F1",
+    "category": "运动",
+    "icon": "f1",
+    "color": "#ef4444",
+    "size": 36,
+    "summary": "看 F1 方程式赛车。空气动力学、进站策略和轮胎管理的较量。"
+  }
+]

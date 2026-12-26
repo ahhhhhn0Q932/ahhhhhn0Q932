@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/path';
+---
+
+<BaseLayout title="页面不存在" activeNav="">
+  <div class="card" style="padding:50px 30px;text-align:center;margin-top:40px">
+    <p class="err-code">404</p>
+    <h1 style="font-size:24px;margin:0 0 10px">这里什么都没有（Sleeping...）</h1>
+    <p class="muted">你要找的页面可能还没写，或者搬走了。</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+      <a class="btn btn-primary" href={withBase('/')}>回到主页</a>
+      <a class="btn" href={withBase('/blog/')}>去看文章</a>
+    </div>
+  </div>
+</BaseLayout>

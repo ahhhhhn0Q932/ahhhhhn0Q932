@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/path';
+---
+
+<BaseLayout title="PDF 预览" activeNav="library">
+  <div style="margin-bottom:14px"><a class="small" href={withBase('/library/')}>← 返回资料库</a></div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <strong id="pdfName">PDF 预览</strong>
+      <a class="btn btn-primary" id="pdfOpen" href="#" target="_blank" rel="noopener noreferrer">在新窗口打开 / 下载</a>
+    </div>
+    <p class="muted small" style="margin:8px 0 0">部分手机浏览器不支持网页内直接预览 PDF，点右上角「在新窗口打开 / 下载」即可正常查看。</p>
+    <iframe id="pdfFrame" class="pdf-box" title="PDF 文档预览"></iframe>
+  </div>
+
+  <script>
+    function loadPdf() {
+      const params = new URLSearchParams(location.search);
+      const src = params.get('src') || '';
+      const name = params.get('name') || 'PDF 预览';
+      const titleEl = document.getElementById('pdfName');
+      const openEl = document.getElementById('pdfOpen') as HTMLAnchorElement | null;
+      const frame = document.getElementById('pdfFrame') as HTMLIFrameElement | null;
+      if (titleEl) titleEl.textContent = name;
+      if (openEl) openEl.href = src;
+      if (frame && src) frame.src = src;
+      document.title = name + ' · PDF';
+    }
+    document.addEventListener('astro:page-load', loadPdf);
+    loadPdf();
+  </script>
+</BaseLayout>

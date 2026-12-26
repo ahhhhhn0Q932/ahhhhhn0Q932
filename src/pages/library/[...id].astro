@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
+import { withBase } from '../../utils/path';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('library');
+  return docs.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { headings } = await render(entry);
+---
+
+<ArticleView
+  entry={entry}
+  headings={headings}
+  activeNav="library"
+  backHref={withBase('/library/')}
+  backLabel="返回资料库"
+/>

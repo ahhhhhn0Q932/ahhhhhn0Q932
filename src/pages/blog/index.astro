@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, formatDate } from '../../utils/path';
+import { gitFirstCommitDate } from '../../utils/date';
+
+const posts = (await getCollection('blog')).map((p) => {
+  const d = p.data.date || gitFirstCommitDate(`src/content/blog/${p.id}.md`) || new Date();
+  return { ...p, _date: d };
+}).sort((a, b) => b._date.getTime() - a._date.getTime());
+---
+
+<BaseLayout title="文章" activeNav="blog">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">文章</h1>
+      <p class="page-desc">以博客形式记录想法与学习笔记。支持 Markdown、数学公式和双链。</p>
+    </div>
+  </div>
+
+  <!-- 资料库子栏目入口（按树状图：文章下挂资料库） -->
+  <a class="card entry-card" href={withBase('/library/')} style="margin-bottom:22px;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-weight:650;font-size:16px">📚 资料库</div>
+      <p class="entry-desc" style="margin-top:4px">静态资料存放处：Markdown 笔记与 PDF 文件</p>
+    </div>
+    <span class="section-more">进入 →</span>
+  </a>
+
+  {posts.length === 0 ? (
+    <div class="card">还没有文章。把 `.md` 文件放进 `src/content/blog/` 就会自动出现在这里。</div>
+  ) : (
+    <div class="entry-list">
+      {posts.map((p) => (
+        <a class="card entry-card" href={withBase(`/blog/${p.id}/`)}>
+          <div class="entry-meta">
+            <span>📅 {formatDate(p._date)}</span>
+            {p.data.tags.map((t) => <span class="badge">{t}</span>)}
+          </div>
+          <h2 class="entry-title">{p.data.title}</h2>
+          {p.data.description && <p class="entry-desc">{p.data.description}</p>}
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

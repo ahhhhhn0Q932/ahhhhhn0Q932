@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbyBubbles from '../components/HobbyBubbles.astro';
+import site from '../data/site.json';
+import projects from '../data/projects.json';
+import photosCfg from '../data/photos.json';
+import { withBase, formatDate } from '../utils/path';
+import { gitFirstCommitDate as gitDate } from '../utils/date';
+
+const blogs = (await getCollection('blog')).sort((a, b) => {
+  const da = a.data.date || gitDate(`src/content/blog/${a.id}.md`)?.getTime() || 0;
+  const db = b.data.date || gitDate(`src/content/blog/${b.id}.md`)?.getTime() || 0;
+  return db - da;
+});
+const latestBlogs = blogs.slice(0, 3);
+const latestProjects = projects.slice(0, 2);
+
+function platformIcon(kind: string) {
+  if (kind === 'bilibili') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M7 5l2-3M17 5l-2-3M9 11v2M15 11v2"/></svg>';
+  if (kind === 'github') return '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.57 9.57 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>';
+  return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="16" r="4"/><path d="M12 16h5l5-5V8"/></svg>';
+}
+---
+
+<BaseLayout title={site.name} activeNav="home">
+  <!-- 简介栏 -->
+  <section class="card hero-card" aria-label="简介栏">
+    <div class="hero-inner">
+      <img class="hero-avatar" src={withBase(site.avatar)} alt={site.name} />
+      <div style="flex:1;min-width:0">
+        <h1 class="hero-name">{site.name}</h1>
+        <div class="hero-ids">
+          {site.platforms.map((p) =>
+            p.url ? (
+              <a href={p.url} target="_blank" rel="noopener noreferrer" title={`前往 ${p.label}`}>
+                <Fragment set:html={platformIcon(p.icon)} />
+                <span>{p.label}: {p.display}</span>
+              </a>
+            ) : (
+              <span class="plain-id" title={p.label}>
+                <Fragment set:html={platformIcon(p.icon)} />
+                <span>{p.label}: {p.display}</span>
+              </span>
+            )
+          )}
+        </div>
+        <div class="hero-identity">
+          {site.identity.map((id) => <span class="badge">{id}</span>)}
+        </div>
+        <p class="hero-bio">{site.bio}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 爱好 -->
+  <div class="section-head">
+    <h2>🎈 爱好</h2>
+  </div>
+  <HobbyBubbles />
+
+  <!-- 新作品 -->
+  <div class="section-head">
+    <h2>✨ 新作品</h2>
+    <span class="muted small">精选</span>
+  </div>
+  <div class="project-grid">
+    {latestProjects.map((p) => (
+      <div class="card project-card">
+        <img class="project-thumb" src={withBase(p.image)} alt={p.title} loading="lazy" />
+        <div class="project-body">
+          <div class="project-top">
+            <h3 class="project-title">{p.title}</h3>
+            <span class="badge">{p.status}</span>
+          </div>
+          <p class="project-desc">{p.desc}</p>
+          <div class="tag-row">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          {p.url && <a class="btn" href={p.url} target="_blank" rel="noopener noreferrer">查看详情 ↗</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- 作品栏 -->
+  <div class="section-head">
+    <h2>🛠 作品栏</h2>
+    <span class="muted small">图文展示</span>
+  </div>
+  <div class="project-grid">
+    {projects.map((p) => (
+      <div class="card project-card">
+        <img class="project-thumb" src={withBase(p.image)} alt={p.title} loading="lazy" />
+        <div class="project-body">
+          <div class="project-top">
+            <h3 class="project-title">{p.title}</h3>
+            <span class="badge">{p.status}</span>
+          </div>
+          <p class="project-desc">{p.desc}</p>
+          <div class="tag-row">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          {p.url && <a class="btn" href={p.url} target="_blank" rel="noopener noreferrer">查看详情 ↗</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- 摄影 -->
+  <div class="section-head">
+    <h2>📷 摄影</h2>
+    <span class="muted small">{photosCfg._hasReal ? '点击看大图' : '示例占位图（上传照片到 public/photos 后自动替换）'}</span>
+  </div>
+  <div class="photo-grid">
+    {photosCfg.items.map((ph) => (
+      <button
+        class="photo-item"
+        type="button"
+        data-full={withBase(`/photos/${ph.file}`)}
+        data-cap={ph.caption}
+      >
+        <img src={withBase(`/photos/${ph.file}`)} alt={ph.caption} loading="lazy" />
+        <div class="photo-cap">{ph.caption}</div>
+      </button>
+    ))}
+  </div>
+
+  <!-- 最近文章 -->
+  <div class="section-head">
+    <h2>📝 最近文章</h2>
+    <a class="section-more" href={withBase('/blog/')}>全部文章 →</a>
+  </div>
+  <div class="entry-list">
+    {latestBlogs.map((b) => {
+      const d = b.data.date || gitDate(`src/content/blog/${b.id}.md`) || new Date();
+      return (
+        <a class="card entry-card" href={withBase(`/blog/${b.id}/`)}>
+          <div class="entry-meta"><span>{formatDate(d)}</span>{b.data.tags.map((t) => <span class="badge">{t}</span>)}</div>
+          <h3 class="entry-title">{b.data.title}</h3>
+          {b.data.description && <p class="entry-desc">{b.data.description}</p>}
+        </a>
+      );
+    })}
+  </div>
+
+  <!-- 摄影灯箱 -->
+  <div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="大图预览">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const lb = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImg') as HTMLImageElement | null;
+      const cap = document.getElementById('lightboxCap');
+      if (!lb || !img || !cap) return;
+      document.querySelectorAll<HTMLElement>('.photo-item').forEach((item) => {
+        if (item.dataset.lbBound === '1') return;
+        item.dataset.lbBound = '1';
+        item.addEventListener('click', () => {
+          img.src = item.dataset.full || '';
+          img.alt = item.dataset.cap || '';
+          cap.textContent = item.dataset.cap || '';
+          lb.classList.add('open');
+        });
+      });
+      lb.onclick = () => lb.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('photoLightbox')?.classList.remove('open');
+    });
+  </script>
+</BaseLayout>

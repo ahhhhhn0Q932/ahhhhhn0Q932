@@ -1,0 +1,40 @@
+---
+interface Props {
+  fabLabel?: string;
+}
+const { fabLabel = '大纲' } = Astro.props;
+---
+
+<button class="btn mica toc-fab has-toc" id="tocFabBtn" aria-label="打开文章大纲">
+  {fabLabel} ☰
+</button>
+<div class="drawer-mask" id="tocDrawerMask" style="z-index:84"></div>
+<aside class="drawer-panel" id="tocDrawerPanel" style="left:auto;right:0;transform:translateX(102%);z-index:85;border-left:1px solid var(--border-subtle);border-right:0">
+  <div class="toc-title">文章大纲</div>
+  <div id="tocDrawerContent"></div>
+</aside>
+
+<script is:inline data-astro-rerun>
+  (function () {
+    var btn = document.getElementById('tocFabBtn');
+    var mask = document.getElementById('tocDrawerMask');
+    var panel = document.getElementById('tocDrawerPanel');
+    var content = document.getElementById('tocDrawerContent');
+    function sync() {
+      var srcToc = document.getElementById('desktopTocBody');
+      if (srcToc && content) content.innerHTML = srcToc.innerHTML;
+    }
+    function open() {
+      sync();
+      mask.classList.add('open');
+      panel.style.transform = 'translateX(0)';
+    }
+    function close() {
+      mask.classList.remove('open');
+      panel.style.transform = 'translateX(102%)';
+    }
+    if (btn) btn.addEventListener('click', open);
+    if (mask) mask.addEventListener('click', close);
+    if (panel) panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+  })();
+</script>
