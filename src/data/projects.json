@@ -5,7 +5,10 @@
     "image": "/projects/class-web.svg",
     "desc": "为班级制作的网页项目，把常用信息与通知整合在一起。（可在 src/data/projects.json 中替换链接与介绍）",
     "url": "",
-    "tags": ["HTML/CSS", "网页"]
+    "tags": [
+      "HTML/CSS",
+      "网页"
+    ]
   },
   {
     "title": "个人 NAS",
@@ -13,15 +16,23 @@
     "image": "/projects/nas.svg",
     "desc": "用闲置设备搭建自己的网络存储与远程访问方案，研究局域网组网和跨端访问。（不公开家庭网络地址）",
     "url": "",
-    "tags": ["NAS", "组网", "旧设备利用"]
+    "tags": [
+      "NAS",
+      "组网",
+      "旧设备利用"
+    ]
   },
   {
     "title": "绘图作品",
-    "status": "持续更新",
-    "image": "/projects/drawing.svg",
-    "desc": "平时画的一些图，后续会把作品图放到 public/projects/drawings/ 里在这里展示。",
-    "url": "",
-    "tags": ["绘画", "兴趣"]
+    "status": "已收录 3 幅",
+    "image": "/projects/drawings/j35-f175.webp",
+    "desc": "随手画的几张手稿：歼-35 与 F1-75 速度同框、中国空军战机发展历程草稿、法拉利 F2004 俯视手绘。",
+    "url": "/works/#drawings",
+    "tags": [
+      "手绘",
+      "战机与赛车",
+      "持续更新"
+    ]
   },
   {
     "title": "ToDo · Project-Ladder",
@@ -29,6 +40,10 @@
     "image": "/projects/todo.svg",
     "desc": "“阶梯计划”跨端待办软件：把大目标拆成一级级台阶。已实现 C# 共享层、命令行原型、四象限、重复规则与 SQLite 持久化。",
     "url": "https://github.com/ahhhhhn0Q932/Project-Ladder",
-    "tags": ["C#", ".NET 8", "SQLite"]
+    "tags": [
+      "C#",
+      ".NET 8",
+      "SQLite"
+    ]
   }
 ]
