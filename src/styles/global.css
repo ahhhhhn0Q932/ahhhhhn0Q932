@@ -972,24 +972,34 @@ img {
   z-index: 200;
   display: none;
   overflow: hidden;
+  background: #141b2b;
 }
 .mp-fullscreen.open { display: block; }
 
+/* 背景：上下占满（cover），左右超出裁切，加模糊和暗化 */
 .mp-fs-bg {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #eef3fb;
+  overflow: hidden;
+  background: #141b2b;
 }
-:root[data-theme="dark"] .mp-fs-bg { background: #0e1524; }
 .mp-fs-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  position: absolute;
+  inset: -32px;
+  width: calc(100% + 64px);
+  height: calc(100% + 64px);
+  object-fit: cover;
   object-position: center;
+  filter: blur(24px) saturate(115%);
+  transform: scale(1.06);
   display: block;
+}
+.mp-fs-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* 统一暗化遮罩，保证任何封面下文字都清晰 */
+  background: rgba(12, 17, 28, 0.58);
 }
 
 .mp-fs-panel {
@@ -998,34 +1008,43 @@ img {
   height: 100%;
   display: flex;
   flex-direction: column;
-  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) max(16px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) max(16px, env(safe-area-inset-bottom));
+  color: #f8fafc;
 }
 .mp-fs-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
 }
 .mp-fs-brand {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: #f8fafc;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .mp-fs-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
+  background: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.22);
 }
-.mp-fs-close { font-size: 13px; }
+.mp-fs-close {
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.mp-fs-close:hover { background: rgba(255, 255, 255, 0.24); }
 
 .mp-fs-body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(280px, 400px) 1fr;
+  grid-template-columns: minmax(280px, 380px) 1fr;
   gap: clamp(20px, 4vw, 56px);
   align-items: stretch;
 }
@@ -1035,21 +1054,20 @@ img {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   min-height: 0;
 }
 .mp-fs-cover-wrap {
-  width: min(100%, 310px);
+  width: min(100%, 300px);
   aspect-ratio: 1 / 1;
-  border-radius: 22px;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+  border-radius: 20px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
 }
-:root[data-theme="dark"] .mp-fs-cover-wrap { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); }
 .mp-fs-cover {
   width: 100%;
   height: 100%;
@@ -1059,11 +1077,20 @@ img {
 }
 .mp-fullscreen.playing .mp-fs-cover { animation: coverSpin 26s linear infinite; }
 
-.mp-fs-meta { text-align: center; max-width: 100%; }
-.mp-fs-title { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text-primary); }
-.mp-fs-artist { margin: 6px 0 2px; font-size: 14px; color: var(--text-secondary); }
+.mp-fs-meta { text-align: center; max-width: 100%; padding: 0 8px; }
+.mp-fs-title {
+  margin: 0; font-size: 21px; line-height: 1.35; color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.mp-fs-artist {
+  margin: 6px 0 2px; font-size: 14px; color: rgba(241, 245, 249, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+.mp-fs-album { color: rgba(226, 232, 240, 0.72) !important; }
 
-.mp-fs-progress-wrap { width: min(100%, 340px); }
+.mp-fs-progress-wrap { width: min(100%, 330px); }
+.mp-fs-progress-wrap .player-times { color: rgba(241, 245, 249, 0.86); font-size: 11.5px; margin-top: 4px; }
+.mp-fs-progress-wrap .player-progress { background: rgba(255, 255, 255, 0.24); }
 .mp-fs-controls {
   display: flex;
   align-items: center;
@@ -1073,74 +1100,78 @@ img {
   width: 100%;
 }
 .mp-fs-mode-btn {
-  width: auto; height: 32px; padding: 0 10px; border-radius: 16px;
-  font-size: 12px; background: var(--surface); color: var(--text-secondary);
+  width: auto; min-width: 50px; height: 34px; padding: 0 12px; border-radius: 17px;
+  font-size: 12.5px; font-weight: 600;
+  background: rgba(255, 255, 255, 0.14); color: rgba(241, 245, 249, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
-.mp-fs-mode-btn.active { background: var(--accent); color: #fff; }
-.mp-fs-ctrl-lg { width: 46px; height: 46px; }
+.mp-fs-mode-btn.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.mp-fs-ctrl-lg { width: 46px; height: 46px; color: #fff; }
+.mp-fs-ctrl-lg:hover { background: rgba(255, 255, 255, 0.16); }
 .mp-fs-play-lg {
-  width: 64px; height: 64px; border-radius: 50%; border: 0;
-  background: var(--accent-strong); color: #fff;
+  width: 62px; height: 62px; border-radius: 50%; border: 0;
+  background: #3b82f6; color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38);
+  cursor: pointer; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
   transition: transform 0.15s ease, background 0.15s ease;
 }
-.mp-fs-play-lg:hover { background: var(--accent); transform: scale(1.05); }
-.mp-fs-vol { display: flex; align-items: center; gap: 6px; width: 96px; color: var(--text-secondary); }
-.mp-fs-vol input { width: 100%; accent-color: var(--accent); }
+.mp-fs-play-lg:hover { background: #2563eb; transform: scale(1.05); }
+.mp-fs-vol { display: flex; align-items: center; gap: 6px; width: 92px; color: rgba(241, 245, 249, 0.86); }
+.mp-fs-vol input { width: 100%; accent-color: #60a5fa; }
 
 .mp-fs-right {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 22px;
+  gap: 12px;
+  background: rgba(17, 24, 39, 0.56);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
   padding: 16px 20px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
 .mp-fs-tabs { display: flex; gap: 8px; }
 .mp-fs-tab {
-  border: 0; background: var(--surface-hover); color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08); color: rgba(241, 245, 249, 0.85);
   padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
 }
-.mp-fs-tab.active { background: var(--accent); color: #fff; }
+.mp-fs-tab.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
 
 .mp-fs-lyrics {
   flex: 1.3;
   min-height: 0;
   overflow-y: auto;
   scroll-behavior: smooth;
-  padding: 26vh 0;
+  padding: 24vh 0;
   text-align: center;
 }
 .mp-fs-lyrics-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .mp-lyric-line {
   font-size: 15px;
-  color: var(--text-muted);
+  color: rgba(226, 232, 240, 0.62);
   cursor: pointer;
-  transition: color 0.25s ease, font-size 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  transition: color 0.25s ease, font-size 0.25s ease, transform 0.25s ease;
   line-height: 1.5;
   max-width: 100%;
 }
-.mp-lyric-line:hover { color: var(--text-primary); }
+.mp-lyric-line:hover { color: #fff; }
 .mp-lyric-line.active {
-  color: var(--accent-text);
+  color: #ffffff;
   font-weight: 700;
   font-size: 20px;
   transform: scale(1.03);
+  text-shadow: 0 0 18px rgba(96, 165, 250, 0.45);
 }
-.mp-lyric-empty { color: var(--text-muted); font-size: 15px; line-height: 2; margin-top: 12px; }
+.mp-lyric-empty { color: rgba(226, 232, 240, 0.72); font-size: 15px; line-height: 2; margin-top: 12px; }
 
 .mp-fs-playlist {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  border-top: 1px solid var(--border-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -1149,34 +1180,39 @@ img {
 .mp-fs-track {
   display: flex; align-items: center; gap: 12px;
   padding: 9px 12px; border-radius: 12px; border: 0;
-  background: transparent; color: var(--text-primary);
+  background: transparent; color: #f8fafc;
   cursor: pointer; text-align: left; width: 100%;
 }
-.mp-fs-track:hover { background: var(--surface-hover); }
-.mp-fs-track.active { background: var(--accent-soft); color: var(--accent-text); }
+.mp-fs-track:hover { background: rgba(255, 255, 255, 0.1); }
+.mp-fs-track.active { background: rgba(59, 130, 246, 0.26); color: #93c5fd; }
 .mp-fs-track-cover { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
 .mp-fs-track-info { flex: 1; min-width: 0; }
-.mp-fs-track-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mp-fs-track-artist { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mp-fs-track-now { font-size: 18px; color: var(--accent); width: 22px; text-align: center; }
+.mp-fs-track-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+.mp-fs-track.active .mp-fs-track-title { color: #93c5fd; }
+.mp-fs-track-artist { font-size: 12px; color: rgba(203, 213, 225, 0.75); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-fs-track-now { font-size: 18px; color: #60a5fa; width: 22px; text-align: center; }
 
-/* 手机端：单栏，封面缩小，歌词/歌单 tab 切换 */
 @media (max-width: 860px) {
-  .mp-fs-body { grid-template-columns: 1fr; gap: 14px; grid-template-rows: auto 1fr; }
-  .mp-fs-left { gap: 10px; padding-top: 4px; }
-  .mp-fs-cover-wrap { width: 126px; padding: 6px; border-radius: 18px; }
-  .mp-fs-cover { border-radius: 12px; }
-  .mp-fullscreen.playing .mp-fs-cover { animation: none; border-radius: 12px; }
-  .mp-fs-title { font-size: 16.5px; }
-  .mp-fs-artist { font-size: 12.5px; margin: 3px 0 0; }
+  .mp-fs-panel { padding: max(38px, env(safe-area-inset-top)) 14px 12px; }
+  .mp-fs-header { padding-bottom: 8px; }
+  .mp-fs-body { grid-template-columns: 1fr; gap: 10px; grid-template-rows: auto 1fr; }
+  .mp-fs-left { gap: 8px; padding-top: 0; }
+  .mp-fs-cover-wrap { width: 104px; padding: 5px; border-radius: 16px; }
+  .mp-fs-cover { border-radius: 11px; }
+  .mp-fullscreen.playing .mp-fs-cover { animation: none; border-radius: 11px; }
+  .mp-fs-title { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .mp-fs-artist { font-size: 12px; margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .mp-fs-album { display: none; }
-  .mp-fs-progress-wrap { width: 100%; }
-  .mp-fs-play-lg { width: 50px; height: 50px; }
-  .mp-fs-ctrl-lg { width: 38px; height: 38px; }
-  .mp-fs-vol { width: 70px; }
-  .mp-fs-right { padding: 12px; border-radius: 16px; }
-  .mp-fs-lyrics { padding: 18vh 0; flex: 1; }
-  .mp-fs-playlist { flex: 1; border-top: 0; padding-top: 4px; }
+  .mp-fs-meta { width: 100%; }
+  .mp-fs-progress-wrap { width: 100%; padding: 0 4px; }
+  .mp-fs-controls { gap: 8px; }
+  .mp-fs-play-lg { width: 48px; height: 48px; }
+  .mp-fs-ctrl-lg { width: 36px; height: 36px; }
+  .mp-fs-mode-btn { min-width: 46px; height: 30px; font-size: 11.5px; padding: 0 8px; }
+  .mp-fs-vol { width: 68px; }
+  .mp-fs-right { padding: 10px; border-radius: 16px; gap: 8px; }
+  .mp-fs-lyrics { padding: 14vh 0; flex: 1; }
+  .mp-fs-playlist { flex: 1; border-top: 0; padding-top: 2px; }
   .mp-lyric-line { font-size: 14px; }
   .mp-lyric-line.active { font-size: 17px; }
   .mp-fs-lyrics.tab-hidden, .mp-fs-playlist.tab-hidden { display: none !important; }

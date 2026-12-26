@@ -338,7 +338,41 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
 
     function play() {
       var p = audio.play();
-      if (p && p.catch) p.catch(function () {});
+      if (p && p.catch) {
+        p.catch(function (err) {
+          // 若因刚换 src 尚未就绪被打断，则在可播放时自动补播一次
+          if (err && (err.name === 'NotSupportedError' || err.name === 'AbortError' || audio.paused)) {
+            var retry = function () {
+              audio.removeEventListener('canplay', retry);
+              audio.removeEventListener('loadeddata', retry);
+              audio.removeEventListener('loadedmetadata', retry);
+              if (audio.paused) { var p2 = audio.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+            };
+            audio.addEventListener('canplay', retry);
+            audio.addEventListener('loadeddata', retry);
+            audio.addEventListener('loadedmetadata', retry);
+            setTimeout(function () {
+              if (audio.paused && !userPausedRecently) {
+                var p3 = audio.play(); if (p3 && p3.catch) p3.catch(function () {});
+              }
+            }, 500);
+          }
+        });
+      }
+    }
+    var userPausedRecently = false;
+
+    function playTrackAt(i) {
+      userPausedRecently = false;
+      try { audio.pause(); } catch (e) {}
+      renderTrack(i);
+      audio.load();
+      setPlayingUI(true); // 立即给出正在播放的视觉反馈
+      play();
+      saveState();
+      setTimeout(function () {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ index: index, time: audio.currentTime || 0, playing: true, volume: audio.volume })); } catch (e) {}
+      }, 350);
     }
 
     // 恢复跨页面播放状态
@@ -367,15 +401,27 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     } catch (e) {}
 
     playBtn.addEventListener('click', function () {
-      if (audio.paused) play(); else audio.pause();
+      if (audio.paused) { userPausedRecently = false; play(); } else { userPausedRecently = true; audio.pause(); }
       saveState();
     });
     prevBtn.addEventListener('click', function () {
+      if (loopMode === 'one') { audio.currentTime = 0; play(); return; }
       var wasPlaying = !audio.paused || restoredPlaying;
-      renderTrack(index - 1);
-      if (wasPlaying) play();
+      var prevIdx = loopMode === 'shuffle' ? pickRandomNext() : (index - 1 + tracks.length) % tracks.length;
+      if (wasPlaying) { playTrackAt(prevIdx); return; }
+      renderTrack(prevIdx);
       saveState();
     });
+    function pickRandomNext() {
+      if (tracks.length <= 1) return index;
+      var n = index;
+      var guard = 0;
+      while (n === index && guard < 30) {
+        n = Math.floor(Math.random() * tracks.length);
+        guard++;
+      }
+      return n;
+    }
     nextBtn.addEventListener('click', function () {
       if (loopMode === 'one') {
         audio.currentTime = 0;
@@ -383,15 +429,17 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
         return;
       }
       var wasPlaying = !audio.paused || restoredPlaying;
-      renderTrack(index + 1);
-      if (wasPlaying) play();
+      var nextIdx = loopMode === 'shuffle' ? pickRandomNext() : (index + 1) % tracks.length;
+      if (wasPlaying) { playTrackAt(nextIdx); return; }
+      renderTrack(nextIdx);
       saveState();
     });
     audio.addEventListener('play', function () { setPlayingUI(true); });
     audio.addEventListener('pause', function () { setPlayingUI(false); saveState(); });
     audio.addEventListener('ended', function () {
       if (loopMode === 'one') { audio.currentTime = 0; play(); return; }
-      nextBtn.click();
+      var nextIdx = loopMode === 'shuffle' ? pickRandomNext() : (index + 1) % tracks.length;
+      playTrackAt(nextIdx);
     });
     audio.addEventListener('timeupdate', function () {
       if (audio.duration) {
@@ -464,29 +512,32 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     });
 
     // 全屏内部控制
-    fsPlay.addEventListener('click', function () {
-      if (audio.paused) play(); else audio.pause();
-      saveState();
-    });
+    fsPlay.addEventListener('click', function () { playBtn.click(); });
     fsPrev.addEventListener('click', function () { prevBtn.click(); });
     fsNext.addEventListener('click', function () { nextBtn.click(); });
     fsProg.addEventListener('input', function () {
       if (audio.duration) audio.currentTime = (fsProg.value / 1000) * audio.duration;
     });
     fsVol.addEventListener('input', function () { audio.volume = parseFloat(fsVol.value); vol.value = fsVol.value; saveState(); });
+    var MODE_LABELS = { list: '顺序', shuffle: '随机', one: '单曲' };
     fsMode.addEventListener('click', function () {
-      loopMode = loopMode === 'list' ? 'one' : 'list';
-      fsMode.textContent = loopMode === 'one' ? '单曲' : '顺序';
-      fsMode.classList.toggle('active', loopMode === 'one');
+      loopMode = loopMode === 'list' ? 'shuffle' : (loopMode === 'shuffle' ? 'one' : 'list');
+      fsMode.textContent = MODE_LABELS[loopMode];
+      fsMode.setAttribute('aria-label', '当前模式：' + MODE_LABELS[loopMode] + '，点击切换');
+      fsMode.classList.toggle('active', loopMode !== 'list');
+      fsMode.title = loopMode === 'shuffle' ? '随机播放（点击切换单曲循环）' : (loopMode === 'one' ? '单曲循环（点击切换顺序播放）' : '顺序播放（点击切换随机播放）');
     });
     fsTabLyrics.addEventListener('click', function () { setMobileTab('lyrics'); });
     fsTabList.addEventListener('click', function () { setMobileTab('list'); });
 
     fsListBox.querySelectorAll('.mp-fs-track').forEach(function (el) {
       el.addEventListener('click', function () {
-        renderTrack(parseInt(el.getAttribute('data-index') || '0', 10));
-        play();
-        saveState();
+        var idx = parseInt(el.getAttribute('data-index') || '0', 10);
+        if (idx === index && !audio.paused) {
+          // 点的是正在播的歌：不重头，只确保在播
+          return;
+        }
+        playTrackAt(idx);
         // 手机上点完歌单歌曲后切到歌词看效果
         if (window.innerWidth < 860) setMobileTab('lyrics');
       });
@@ -498,9 +549,9 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     });
     listBox.querySelectorAll('.pl-item').forEach(function (el) {
       el.addEventListener('click', function () {
-        renderTrack(parseInt(el.getAttribute('data-index') || '0', 10));
-        play();
-        saveState();
+        var idx = parseInt(el.getAttribute('data-index') || '0', 10);
+        if (idx === index && !audio.paused) return;
+        playTrackAt(idx);
       });
     });
 
