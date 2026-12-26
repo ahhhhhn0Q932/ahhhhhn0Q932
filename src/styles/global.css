@@ -1367,13 +1367,13 @@ html, body {
   --text-secondary: #dbe5f5;
 }
 .wallpaper {
-  background-image: url('/ahhhhhn0Q932/wallpaper-light.jpg') !important;
+  background-image: var(--wp-light, url('/wallpaper-light.jpg')) !important;
   background-size: cover !important;
   background-position: center center !important;
 }
 :root[data-theme="dark"] .wallpaper,
 [data-theme="dark"] .wallpaper {
-  background-image: url('/ahhhhhn0Q932/wallpaper-dark.jpg') !important;
+  background-image: var(--wp-dark, url('/wallpaper-dark.jpg')) !important;
 }
 /* 直接铺在壁纸上的页头说明文字增加柔和文字描影，保证高对比 */
 .page-desc, .page-head .muted, .section-head .muted {
