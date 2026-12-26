@@ -142,7 +142,7 @@ const navHTML = navItems
     <ClientRouter />
   </head>
   <body data-has-toc={toc ? '1' : '0'} data-base={import.meta.env.BASE_URL}>
-    <div class="wallpaper" id="siteWallpaper" data-light={withBase('/wallpaper-light.jpg')} data-dark={withBase('/wallpaper-dark.jpg')} style={`background-image: url('${withBase('/wallpaper-light.jpg')}')`} aria-hidden="true"></div>
+    <div class="wallpaper" id="siteWallpaper" style={`--wp-light: url(${withBase("/wallpaper-light.jpg")}); --wp-dark: url(${withBase("/wallpaper-dark.jpg")});`} aria-hidden="true"></div>
 
     <!-- 窄屏顶栏 -->
     <header class="topbar mica">
