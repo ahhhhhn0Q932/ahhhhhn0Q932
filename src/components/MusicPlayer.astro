@@ -68,7 +68,7 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
 
 <!-- 第三层：全屏音乐播放器（放在 transition:persist 容器内，切页不断歌） -->
 <div class="mp-fullscreen" id="mpFullscreen" aria-hidden="true" role="dialog" aria-label="全屏音乐播放器">
-  <div class="mp-fs-bg" id="mpFsBg"></div>
+  <div class="mp-fs-bg" id="mpFsBg"><img id="mpFsBgImg" src={initial.cover} alt="" aria-hidden="true" /></div>
   <div class="mp-fs-panel">
     <header class="mp-fs-header">
       <div class="mp-fs-brand">
@@ -305,7 +305,8 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       // 同步全屏层
       if (fsCover) {
         fsCover.src = t.cover;
-        fsBg.style.backgroundImage = "url('" + t.cover + "')";
+        var fsBgImg = document.getElementById('mpFsBgImg');
+        if (fsBgImg) fsBgImg.src = t.cover;
         fsTitle.textContent = t.title;
         fsArtist.textContent = t.artist;
         fsAlbum.textContent = t.album || '';

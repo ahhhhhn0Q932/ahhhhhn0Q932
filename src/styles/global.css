@@ -977,22 +977,19 @@ img {
 
 .mp-fs-bg {
   position: absolute;
-  inset: -40px;
-  background-image: url('/avatar.webp');
-  background-size: cover;
-  background-position: center;
-  filter: blur(42px) saturate(150%);
-  transform: scale(1.12);
-  opacity: 0.55;
-}
-.mp-fs-bg::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  background: rgba(245, 249, 255, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef3fb;
 }
-:root[data-theme="dark"] .mp-fs-bg::after {
-  background: rgba(14, 20, 34, 0.68);
+:root[data-theme="dark"] .mp-fs-bg { background: #0e1524; }
+.mp-fs-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .mp-fs-panel {
