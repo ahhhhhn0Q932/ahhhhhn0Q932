@@ -33,7 +33,10 @@ const { fabLabel = '大纲' } = Astro.props;
       mask.classList.remove('open');
       panel.style.transform = 'translateX(102%)';
     }
-    if (btn) btn.addEventListener('click', open);
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', open);
+    }
     if (mask) mask.addEventListener('click', close);
     if (panel) panel.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
   })();
