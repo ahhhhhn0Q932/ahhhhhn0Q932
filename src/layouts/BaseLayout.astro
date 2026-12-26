@@ -90,7 +90,7 @@ const navHTML = navItems
           var wp = document.getElementById('siteWallpaper');
           if (wp) {
             var url = isDark ? wp.getAttribute('data-dark') : wp.getAttribute('data-light');
-            if (url) wp.style.backgroundImage = "url('" + url + "')";
+            if (wp) wp.style.removeProperty('background-image');
           }
           // 同步顶部手机按钮图标与底部文字
           var label = isDark ? '☀️ 浅色模式（点击切换）' : '🌙 深色模式（点击切换）';
