@@ -1,7 +1,29 @@
 ---
 import photosCfg from '../data/photos.json';
+import campus from '../data/campus-photos.json';
 import { withBase } from '../utils/path';
 ---
+
+<div class="section-head" id="campus" style="scroll-margin-top:90px">
+  <h2>📸 校园与足迹</h2>
+  <span class="muted small">{campus.length} 张 · 自己拍的高中记录</span>
+</div>
+<p class="muted small" style="margin:-6px 0 14px">联赛、研学、校猫、大桥和方程式赛车——发生在身边的故事。</p>
+
+<div class="photo-grid" style="margin-bottom:34px">
+  {campus.map((ph) => (
+    <button
+      class="photo-item"
+      type="button"
+      data-full={withBase(`/photos/${ph.file}`)}
+      data-cap={ph.caption}
+      data-detail={ph.detail || ''}
+    >
+      <img src={withBase(`/photos/${ph.file}`)} alt={ph.caption} loading="lazy" />
+      <div class="photo-cap">{ph.caption}</div>
+    </button>
+  ))}
+</div>
 
 <div class="section-head" id="photos" style="scroll-margin-top:90px">
   <h2>📷 精选图片</h2>
@@ -28,7 +50,7 @@ import { withBase } from '../utils/path';
   <div class="lightbox-inner">
     <img class="lightbox-img" id="lightboxImg" src="" alt="" />
     <div class="lightbox-cap" id="lightboxCap" style="font-weight:600;font-size:16px"></div>
-    <div class="lightbox-cap" id="lightboxDetail" style="font-size:13.5px;color:#cbd5e1;max-width:760px;margin:8px auto 0;line-height:1.7"></div>
+    <div class="lightbox-cap" id="lightboxDetail" style="font-size:13.5px;color:#cbd5e1;max-width:780px;margin:8px auto 0;line-height:1.7;white-space:pre-line;max-height:28vh;overflow-y:auto"></div>
   </div>
 </div>
 
