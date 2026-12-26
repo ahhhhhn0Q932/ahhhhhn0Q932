@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+import { withBase } from '../utils/path';
+---
+
+<BaseLayout title="作品栏" description="个人作品合集：班级网页、个人 NAS、绘图作品、ToDo 软件等" activeNav="works">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">作品栏</h1>
+      <p class="page-desc">这里是我做过或正在做的项目与作品，会持续更新。主页展示其中一部分。</p>
+    </div>
+    <a class="btn" href={withBase('/')}>← 返回主页</a>
+  </div>
+
+  <div class="project-grid">
+    {projects.map((p) => <ProjectCard project={p} />)}
+  </div>
+
+  <div class="card" style="margin-top:26px">
+    <h2 style="margin:0 0 8px;font-size:17px">关于个人 NAS 与作品的补充说明</h2>
+    <p class="entry-desc">部分项目（如个人 NAS）仅作介绍与记录展示，不提供公网直连入口，保护家庭网络安全。</p>
+  </div>
+</BaseLayout>

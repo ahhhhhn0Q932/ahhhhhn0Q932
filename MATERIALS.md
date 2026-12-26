@@ -8,17 +8,17 @@
 | 项目 | 状态 | 说明 / 放置位置 |
 |---|---|---|
 | 头像 | ✅ 已完成 | 你发的战机头像已压缩为 `public/avatar.webp`（19 KB） |
-| 名称 `ahhhhhhn` | ✅ 已完成 | `src/data/site.json` |
+| 名称 `ahhhhhn` | ✅ 已完成 | `src/data/site.json` |
 | 身份：2027届在读高中生 / 南京师范大学附属中学学生 | ✅ 已完成 | `src/data/site.json` |
-| B 站 `ahhhhhhn` → UID 1904932817 可点击跳转 | ✅ 已完成 | `src/data/site.json` |
-| GitHub `ahhhhhhn0Q932` → 可点击跳转 | ✅ 已完成 | `src/data/site.json` |
-| Steam `ahhhhhhn` 纯文字 | ✅ 已完成 | 若要改成跳转链接，把 Steam 个人主页 URL 给我填进 `src/data/site.json` 的 `url` 即可 |
+| B 站 `ahhhhhn8700` → UID 1904932817 可点击跳转 | ✅ 已完成 | `src/data/site.json` |
+| GitHub `ahhhhhn0Q932` → 可点击跳转 | ✅ 已完成 | `src/data/site.json` |
+| Steam `ahhhhhn` 纯文字 | ✅ 已完成 | 若要改成跳转链接，把 Steam 个人主页 URL 给我填进 `src/data/site.json` 的 `url` 即可 |
 | 主页简介一句话（bio） | 🟡 示例文案 | 目前是默认写的「喜欢写代码、折腾小玩意，也喜欢拍照、音乐和游戏……」，想改成你自己的话直接发我 |
 
 ## 2. 爱好气泡池
 
 - 状态：🟡 结构与功能已完成，游戏简介文案为代写初稿
-- 已含气泡：Minecraft、CS2、明日方舟、终末地、航天模拟器 SFS、异形工厂、编程、足球、跑步、F1
+- 已含气泡（图标版）：Minecraft、CS2、明日方舟、终末地、航天模拟器 SFS、战争雷霆、异形工厂、编程、足球（利物浦队徽）、跑步（实拍图）、F1、航空航天（AVIC 中航徽标）
 - **待确认**：点击气泡弹出的「简介文案」你是否满意？想加/删/改哪条？如果某个游戏你想附官网或wiki链接，也可以加。
 - 修改位置：`src/data/hobbies.json`
 

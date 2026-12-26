@@ -550,6 +550,13 @@ img {
   color: #0f172a;
 }
 .bubble:active { cursor: grabbing; }
+.bubble-icon {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px;
+}
+:root[data-theme="dark"] .bubble-icon {
+  background: rgba(248, 250, 252, 0.95);
+}
 .bubble-label {
   font-size: 11.5px;
   padding: 0 6px;

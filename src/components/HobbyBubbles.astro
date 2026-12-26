@@ -1,26 +1,27 @@
 ---
 import hobbies from '../data/hobbies.json';
+import { withBase } from '../utils/path';
 ---
 
 <section class="bubble-pool-wrap" aria-label="爱好气泡池">
   <div class="bubble-pool" id="bubblePool">
     {hobbies.map((h) => (
       <div
-        class="bubble"
+        class="bubble bubble-icon"
         role="button"
         tabindex="0"
         aria-label={`${h.label}：点击查看介绍`}
+        title={h.label}
         data-id={h.id}
         data-size={h.size}
-        data-info={JSON.stringify({ label: h.label, category: h.category, summary: h.summary, color: h.color })}
-        style={`width:${h.size + 24}px;height:${h.size + 24}px;--bubble-color:${h.color}55`}
+        data-info={JSON.stringify({ label: h.label, category: h.category, summary: h.summary })}
+        style={`width:${h.size + 30}px;height:${h.size + 30}px`}
       >
-        <span class="bubble-label">{h.label}</span>
-        <span class="bubble-cat">{h.category}</span>
+        <img src={withBase(h.icon)} alt={h.label} draggable="false" loading="lazy" style="width:76%;height:76%;object-fit:contain;border-radius:22%;pointer-events:none" />
       </div>
     ))}
   </div>
-  <p class="muted small" style="margin:10px 2px 0">提示：可以用鼠标或手指拨动这些气泡，点击气泡可查看详细介绍。</p>
+  <p class="muted small" style="margin:10px 2px 0">提示：可以用鼠标或手指拨动这些图标气泡，点击可查看详细介绍。</p>
 </section>
 
 <div class="modal-mask" id="hobbyModal" role="dialog" aria-modal="true" aria-labelledby="hobbyModalTitle">
@@ -41,25 +42,26 @@ import hobbies from '../data/hobbies.json';
     pool.dataset.inited = '1';
 
     const items = Array.from(pool.querySelectorAll<HTMLElement>('.bubble'));
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = pool.clientWidth;
-    let H = pool.clientHeight;
-
     const bodies = items.map((el, i) => {
-      const size = parseFloat(el.dataset.size || '44') + 24;
+      const size = parseFloat(el.dataset.size || '44') + 30;
       return {
         el,
         r: size / 2,
-        x: (W * (0.12 + 0.76 * ((i * 0.37) % 1))),
-        y: (H * (0.15 + 0.7 * ((i * 0.53 + 0.13) % 1))),
+        x: WClamp(0.12 + 0.76 * ((i * 0.37) % 1)),
+        y: pool.clientHeight * (0.15 + 0.7 * ((i * 0.53 + 0.13) % 1)),
         vx: (Math.random() - 0.5) * 1.4,
         vy: (Math.random() - 0.5) * 1.4,
         dragging: false,
-        px: 0,
-        py: 0,
         moved: 0,
       };
     });
+
+    function WClamp(ratio: number) {
+      return pool!.clientWidth * ratio;
+    }
+
+    let W = pool.clientWidth;
+    let H = pool.clientHeight;
 
     function clampInside(b: any) {
       b.x = Math.max(b.r + 4, Math.min(W - b.r - 4, b.x));
@@ -67,7 +69,6 @@ import hobbies from '../data/hobbies.json';
     }
     bodies.forEach(clampInside);
 
-    // 初始分离重叠
     for (let k = 0; k < 80; k++) {
       for (let i = 0; i < bodies.length; i++) {
         for (let j = i + 1; j < bodies.length; j++) {
@@ -87,7 +88,7 @@ import hobbies from '../data/hobbies.json';
 
     let activePointerId: number | null = null;
     let activeBody: any = null;
-    let startX = 0, startY = 0, lastX = 0, lastY = 0;
+    let lastX = 0, lastY = 0;
 
     function toLocal(clientX: number, clientY: number) {
       const rect = pool.getBoundingClientRect();
@@ -104,8 +105,8 @@ import hobbies from '../data/hobbies.json';
       activeBody = b;
       b.dragging = true;
       b.moved = 0;
-      startX = lastX = p.x;
-      startY = lastY = p.y;
+      lastX = p.x;
+      lastY = p.y;
       b.vx = 0; b.vy = 0;
       pool.setPointerCapture(e.pointerId);
     });
@@ -113,25 +114,19 @@ import hobbies from '../data/hobbies.json';
     pool.addEventListener('pointermove', (e) => {
       if (!activeBody || e.pointerId !== activePointerId) return;
       const p = toLocal(e.clientX, e.clientY);
-      activeBody.x = p.x - (startX - activeBody.x) * 0; // 直接跟随指针位置
       activeBody.x = p.x;
       activeBody.y = p.y;
       activeBody.vx = (p.x - lastX) * 0.8;
       activeBody.vy = (p.y - lastY) * 0.8;
-      bTrackMove(p.x - lastX, p.y - lastY);
+      activeBody.moved += Math.hypot(p.x - lastX, p.y - lastY);
       lastX = p.x; lastY = p.y;
       clampInside(activeBody);
     });
-
-    function bTrackMove(dx: number, dy: number) {
-      if (activeBody) activeBody.moved += Math.hypot(dx, dy);
-    }
 
     function endDrag(e: PointerEvent) {
       if (!activeBody || e.pointerId !== activePointerId) return;
       const b = activeBody;
       b.dragging = false;
-      // 速度限幅
       const sp = Math.hypot(b.vx, b.vy);
       if (sp > 6) { b.vx = (b.vx / sp) * 6; b.vy = (b.vy / sp) * 6; }
       if (b.moved < 8) openInfo(b);
@@ -141,7 +136,6 @@ import hobbies from '../data/hobbies.json';
     pool.addEventListener('pointerup', endDrag);
     pool.addEventListener('pointercancel', endDrag);
 
-    // 键盘无障碍：Enter 打开详情
     items.forEach((el, i) => {
       el.addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter' || ev.key === ' ') {
@@ -167,7 +161,6 @@ import hobbies from '../data/hobbies.json';
     }
     mClose.addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
 
     const ro = new ResizeObserver(() => {
       W = pool.clientWidth;
@@ -178,15 +171,14 @@ import hobbies from '../data/hobbies.json';
 
     let raf = 0;
     function tick() {
-      // 物理积分（碰撞 + 阻尼 + 轻微上浮力）
       for (const b of bodies) {
         if (!b.dragging) {
           b.x += b.vx;
-          b.y += b.vy - 0.012;
-          b.vx *= 0.995;
-          b.vy *= 0.995;
-          if (b.y < b.r + 4) { b.vy = Math.abs(b.vy) * 0.85 + 0.05; b.y = b.r + 4; }
-          if (b.y > H - b.r - 4) { b.vy = -Math.abs(b.vy) * 0.85 - 0.05; b.y = H - b.r - 4; }
+          b.y += b.vy - 0.01;
+          b.vx *= 0.996;
+          b.vy *= 0.996;
+          if (b.y < b.r + 4) { b.vy = Math.abs(b.vy) * 0.85 + 0.04; b.y = b.r + 4; }
+          if (b.y > H - b.r - 4) { b.vy = -Math.abs(b.vy) * 0.85 - 0.04; b.y = H - b.r - 4; }
           if (b.x < b.r + 4) { b.vx = Math.abs(b.vx) * 0.85; b.x = b.r + 4; }
           if (b.x > W - b.r - 4) { b.vx = -Math.abs(b.vx) * 0.85; b.x = W - b.r - 4; }
         }
@@ -202,11 +194,9 @@ import hobbies from '../data/hobbies.json';
             const overlap = (minD - d) / 2;
             if (!a.dragging) { a.x -= nx * overlap; a.y -= ny * overlap; }
             if (!b.dragging) { b.x += nx * overlap; b.y += ny * overlap; }
-            // 弹性冲量
-            const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
-            const rel = rvx * nx + rvy * ny;
+            const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
             if (rel < 0) {
-              const imp = -(1.75) * rel / 2;
+              const imp = -1.75 * rel / 2;
               if (!a.dragging) { a.vx -= imp * nx; a.vy -= imp * ny; }
               if (!b.dragging) { b.vx += imp * nx; b.vy += imp * ny; }
             }
@@ -220,7 +210,6 @@ import hobbies from '../data/hobbies.json';
     }
     tick();
 
-    // 页面切走（Astro 视图切换）时停止动画帧
     document.addEventListener('astro:before-swap', () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
