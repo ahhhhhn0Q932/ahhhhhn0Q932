@@ -964,3 +964,226 @@ img {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- 第三层：全屏音乐播放器 ---------- */
+.mp-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  overflow: hidden;
+}
+.mp-fullscreen.open { display: block; }
+
+.mp-fs-bg {
+  position: absolute;
+  inset: -40px;
+  background-image: url('/avatar.webp');
+  background-size: cover;
+  background-position: center;
+  filter: blur(42px) saturate(150%);
+  transform: scale(1.12);
+  opacity: 0.55;
+}
+.mp-fs-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 249, 255, 0.62);
+}
+:root[data-theme="dark"] .mp-fs-bg::after {
+  background: rgba(14, 20, 34, 0.68);
+}
+
+.mp-fs-panel {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: max(14px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) max(16px, env(safe-area-inset-bottom));
+}
+.mp-fs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+}
+.mp-fs-brand {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mp-fs-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.mp-fs-close { font-size: 13px; }
+
+.mp-fs-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(280px, 400px) 1fr;
+  gap: clamp(20px, 4vw, 56px);
+  align-items: stretch;
+}
+
+.mp-fs-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  min-height: 0;
+}
+.mp-fs-cover-wrap {
+  width: min(100%, 310px);
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.22);
+}
+:root[data-theme="dark"] .mp-fs-cover-wrap { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); }
+.mp-fs-cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+}
+.mp-fullscreen.playing .mp-fs-cover { animation: coverSpin 26s linear infinite; }
+
+.mp-fs-meta { text-align: center; max-width: 100%; }
+.mp-fs-title { margin: 0; font-size: 21px; line-height: 1.35; color: var(--text-primary); }
+.mp-fs-artist { margin: 6px 0 2px; font-size: 14px; color: var(--text-secondary); }
+
+.mp-fs-progress-wrap { width: min(100%, 340px); }
+.mp-fs-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.mp-fs-mode-btn {
+  width: auto; height: 32px; padding: 0 10px; border-radius: 16px;
+  font-size: 12px; background: var(--surface); color: var(--text-secondary);
+}
+.mp-fs-mode-btn.active { background: var(--accent); color: #fff; }
+.mp-fs-ctrl-lg { width: 46px; height: 46px; }
+.mp-fs-play-lg {
+  width: 64px; height: 64px; border-radius: 50%; border: 0;
+  background: var(--accent-strong); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.38);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.mp-fs-play-lg:hover { background: var(--accent); transform: scale(1.05); }
+.mp-fs-vol { display: flex; align-items: center; gap: 6px; width: 96px; color: var(--text-secondary); }
+.mp-fs-vol input { width: 100%; accent-color: var(--accent); }
+
+.mp-fs-right {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.mp-fs-tabs { display: flex; gap: 8px; }
+.mp-fs-tab {
+  border: 0; background: var(--surface-hover); color: var(--text-secondary);
+  padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.mp-fs-tab.active { background: var(--accent); color: #fff; }
+
+.mp-fs-lyrics {
+  flex: 1.3;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 26vh 0;
+  text-align: center;
+}
+.mp-fs-lyrics-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.mp-lyric-line {
+  font-size: 15px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.25s ease, font-size 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  line-height: 1.5;
+  max-width: 100%;
+}
+.mp-lyric-line:hover { color: var(--text-primary); }
+.mp-lyric-line.active {
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 20px;
+  transform: scale(1.03);
+}
+.mp-lyric-empty { color: var(--text-muted); font-size: 15px; line-height: 2; margin-top: 12px; }
+
+.mp-fs-playlist {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-top: 1px solid var(--border-line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mp-fs-track {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: 12px; border: 0;
+  background: transparent; color: var(--text-primary);
+  cursor: pointer; text-align: left; width: 100%;
+}
+.mp-fs-track:hover { background: var(--surface-hover); }
+.mp-fs-track.active { background: var(--accent-soft); color: var(--accent-text); }
+.mp-fs-track-cover { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.mp-fs-track-info { flex: 1; min-width: 0; }
+.mp-fs-track-title { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-fs-track-artist { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-fs-track-now { font-size: 18px; color: var(--accent); width: 22px; text-align: center; }
+
+/* 手机端：单栏，封面缩小，歌词/歌单 tab 切换 */
+@media (max-width: 860px) {
+  .mp-fs-body { grid-template-columns: 1fr; gap: 14px; grid-template-rows: auto 1fr; }
+  .mp-fs-left { gap: 10px; padding-top: 4px; }
+  .mp-fs-cover-wrap { width: 126px; padding: 6px; border-radius: 18px; }
+  .mp-fs-cover { border-radius: 12px; }
+  .mp-fullscreen.playing .mp-fs-cover { animation: none; border-radius: 12px; }
+  .mp-fs-title { font-size: 16.5px; }
+  .mp-fs-artist { font-size: 12.5px; margin: 3px 0 0; }
+  .mp-fs-album { display: none; }
+  .mp-fs-progress-wrap { width: 100%; }
+  .mp-fs-play-lg { width: 50px; height: 50px; }
+  .mp-fs-ctrl-lg { width: 38px; height: 38px; }
+  .mp-fs-vol { width: 70px; }
+  .mp-fs-right { padding: 12px; border-radius: 16px; }
+  .mp-fs-lyrics { padding: 18vh 0; flex: 1; }
+  .mp-fs-playlist { flex: 1; border-top: 0; padding-top: 4px; }
+  .mp-lyric-line { font-size: 14px; }
+  .mp-lyric-line.active { font-size: 17px; }
+  .mp-fs-lyrics.tab-hidden, .mp-fs-playlist.tab-hidden { display: none !important; }
+}
+@media (min-width: 861px) {
+  .mp-fs-tab { display: none; }
+}

@@ -116,6 +116,15 @@ if (userTracks.length > 0) {
       console.warn('[sync-assets] 读取音乐标签失败（不影响播放）:', file, err.message);
     }
     const override = manualMeta[file] || {};
+    // 读取歌词：优先 playlist.json 中内嵌 lrc，其次同名 .lrc 文件
+    let lrcText = override.lrc || '';
+    if (!lrcText) {
+      const lrcFile = override.lrcFile || file.replace(/\.[^.]+$/, '.lrc');
+      const lrcPath = path.join(musicDir, lrcFile);
+      if (fs.existsSync(lrcPath)) {
+        try { lrcText = fs.readFileSync(lrcPath, 'utf8'); } catch {}
+      }
+    }
     playlist.push({
       title: override.title || meta.title,
       artist: override.artist || meta.artist,
@@ -123,6 +132,7 @@ if (userTracks.length > 0) {
       duration: meta.duration || 0,
       src: `${base}/music/${encodeURIComponent(file)}`,
       cover: override.cover ? `${base}${override.cover}` : coverUrl || `${base}/avatar.webp`,
+      lrc: lrcText,
     });
   }
 } else {
@@ -133,6 +143,7 @@ if (userTracks.length > 0) {
       album: 'Demo',
       src: `${base}/music/_demo-sky-pad.wav`,
       cover: `${base}/music/covers/_demo-1.png`,
+      lrc: '[00:00.00]Sky Pad · 试听示例（纯音乐）\n[00:04.00]放入 mp3 与同名 .lrc 文件后自动显示滚动歌词\n[00:08.00]点击左侧歌词或歌单可切换曲目',
     },
     {
       title: 'Night Calm · 试听示例',
@@ -140,6 +151,7 @@ if (userTracks.length > 0) {
       album: 'Demo',
       src: `${base}/music/_demo-night-calm.wav`,
       cover: `${base}/music/covers/_demo-2.png`,
+      lrc: '[00:00.00]Night Calm · 试听示例（纯音乐）\n[00:04.00]支持 .lrc 时间轴滚动歌词，也支持纯文本歌词',
     }
   );
 }

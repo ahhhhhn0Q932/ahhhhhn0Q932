@@ -5,6 +5,7 @@ interface Track {
   album?: string;
   src: string;
   cover: string;
+  lrc?: string;
 }
 interface Props {
   tracks: Track[];
@@ -16,11 +17,14 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
 <div class="player" id="globalPlayer" data-tracks={JSON.stringify(tracks)}>
   <div class="player-top">
     <img class="player-cover" id="mpCover" src={initial.cover} alt="封面" />
-    <div class="player-info" id="mpToggleList" style="cursor:pointer" title="点击展开/收起歌单">
+    <div class="player-info" id="mpToggleList" style="cursor:pointer" title="点击打开全屏播放器（歌单与歌词）">
       <div class="player-title" id="mpTitle">{initial.title}</div>
       <div class="player-artist" id="mpArtist">{initial.artist}</div>
     </div>
-    <button class="player-collapse" id="mpListBtn" aria-label="歌单列表" title="歌单">
+    <button class="player-collapse" id="mpExpandBtn" aria-label="展开全屏播放器" title="全屏播放（歌词 / 歌单）">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    </button>
+    <button class="player-collapse" id="mpListBtn" aria-label="歌单列表" title="快速歌单">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     </button>
     <button class="player-collapse" id="mpCollapseBtn" aria-label="收起/展开播放器" title="收起">
@@ -62,8 +66,85 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
   <audio id="mpAudio" preload="none" src={initial.src}></audio>
 </div>
 
+<!-- 第三层：全屏音乐播放器（放在 transition:persist 容器内，切页不断歌） -->
+<div class="mp-fullscreen" id="mpFullscreen" aria-hidden="true" role="dialog" aria-label="全屏音乐播放器">
+  <div class="mp-fs-bg" id="mpFsBg"></div>
+  <div class="mp-fs-panel">
+    <header class="mp-fs-header">
+      <div class="mp-fs-brand">
+        <span class="mp-fs-dot"></span> 正在播放 · 音乐空间
+      </div>
+      <button class="btn mp-fs-close" id="mpFsClose" aria-label="收起全屏播放器">收起 ▾</button>
+    </header>
+
+    <div class="mp-fs-body">
+      <!-- 左栏：封面 + 信息 + 控制 -->
+      <section class="mp-fs-left">
+        <div class="mp-fs-cover-wrap">
+          <img class="mp-fs-cover" id="mpFsCover" src={initial.cover} alt="封面" />
+        </div>
+        <div class="mp-fs-meta">
+          <h2 class="mp-fs-title" id="mpFsTitle">{initial.title}</h2>
+          <p class="mp-fs-artist" id="mpFsArtist">{initial.artist}</p>
+          <div class="mp-fs-album muted small" id="mpFsAlbum">{initial.album}</div>
+        </div>
+
+        <div class="mp-fs-progress-wrap">
+          <input class="player-progress" id="mpFsProgress" type="range" min="0" max="1000" value="0" aria-label="全屏播放进度" />
+          <div class="player-times"><span id="mpFsCur">0:00</span><span id="mpFsDur">0:00</span></div>
+        </div>
+
+        <div class="mp-fs-controls">
+          <button class="p-btn mp-fs-mode-btn" id="mpFsMode" title="顺序播放 / 单曲循环" aria-label="循环模式">顺序</button>
+          <button class="p-btn mp-fs-ctrl-lg" id="mpFsPrev" aria-label="上一首">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg>
+          </button>
+          <button class="mp-fs-play-lg" id="mpFsPlay" aria-label="播放或暂停">
+            <svg id="mpFsPlayIcon" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="p-btn mp-fs-ctrl-lg" id="mpFsNext" aria-label="下一首">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+          </button>
+          <div class="mp-fs-vol">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg>
+            <input id="mpFsVolume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="全屏音量" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 右栏：手机标签切换，电脑双区同显 -->
+      <section class="mp-fs-right">
+        <div class="mp-fs-tabs" role="tablist">
+          <button class="mp-fs-tab active" id="mpFsTabLyrics" role="tab" aria-selected="true">歌词</button>
+          <button class="mp-fs-tab" id="mpFsTabList" role="tab" aria-selected="false">歌单（{tracks.length}）</button>
+        </div>
+
+        <div class="mp-fs-lyrics" id="mpFsLyricsBox" role="tabpanel">
+          <div class="mp-fs-lyrics-inner" id="mpFsLyrics"></div>
+        </div>
+
+        <div class="mp-fs-playlist" id="mpFsListBox" role="tabpanel">
+          {tracks.map((t, i) => (
+            <button class={`mp-fs-track ${i === 0 ? 'active' : ''}`} data-index={i} type="button">
+              <img class="mp-fs-track-cover" src={t.cover} alt="" loading="lazy" />
+              <div class="mp-fs-track-info">
+                <div class="mp-fs-track-title">{t.title}</div>
+                <div class="mp-fs-track-artist">{t.artist}</div>
+              </div>
+              <span class="mp-fs-track-now">{i === 0 ? '♪' : ''}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
 <script is:inline>
   (function () {
+    if (window.__musicPlayerInited) return;
+    window.__musicPlayerInited = true;
+
     var box = document.getElementById('globalPlayer');
     if (!box) return;
     var tracks = [];
@@ -85,10 +166,37 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     var listBox = document.getElementById('mpList');
     var listBtn = document.getElementById('mpListBtn');
     var toggleList = document.getElementById('mpToggleList');
+    var expandBtn = document.getElementById('mpExpandBtn');
     var collapseBtn = document.getElementById('mpCollapseBtn');
     var STORAGE_KEY = 'player-state-v1';
 
+    // 全屏层元素
+    var fsLayer = document.getElementById('mpFullscreen');
+    var fsBg = document.getElementById('mpFsBg');
+    var fsCover = document.getElementById('mpFsCover');
+    var fsTitle = document.getElementById('mpFsTitle');
+    var fsArtist = document.getElementById('mpFsArtist');
+    var fsAlbum = document.getElementById('mpFsAlbum');
+    var fsProg = document.getElementById('mpFsProgress');
+    var fsCur = document.getElementById('mpFsCur');
+    var fsDur = document.getElementById('mpFsDur');
+    var fsPlay = document.getElementById('mpFsPlay');
+    var fsPlayIcon = document.getElementById('mpFsPlayIcon');
+    var fsPrev = document.getElementById('mpFsPrev');
+    var fsNext = document.getElementById('mpFsNext');
+    var fsVol = document.getElementById('mpFsVolume');
+    var fsMode = document.getElementById('mpFsMode');
+    var fsLyrics = document.getElementById('mpFsLyrics');
+    var fsLyricsBox = document.getElementById('mpFsLyricsBox');
+    var fsListBox = document.getElementById('mpFsListBox');
+    var fsClose = document.getElementById('mpFsClose');
+    var fsTabLyrics = document.getElementById('mpFsTabLyrics');
+    var fsTabList = document.getElementById('mpFsTabList');
+
     var index = 0;
+    var loopMode = 'list'; // list 顺序循环 | one 单曲循环
+    var lyricsLines = []; // {time: number|null, text: string}
+    var activeLyricIdx = -1;
     audio.volume = parseFloat(vol.value);
 
     function fmt(s) {
@@ -109,6 +217,79 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       } catch (e) {}
     }
 
+    function parseLrc(raw) {
+      var out = [];
+      if (!raw) return out;
+      var str = String(raw).trim();
+      if (!str) return out;
+      var rows = str.split(/\r?\n/);
+      for (var i = 0; i < rows.length; i++) {
+        var line = rows[i].trim();
+        if (!line) continue;
+        var tags = [...line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];
+        var text = line.replace(/\[[^\]]*\]/g, '').trim();
+        if (tags.length) {
+          for (var t = 0; t < tags.length; t++) {
+            var sec = parseInt(tags[t][1], 10) * 60 + parseFloat(tags[t][2]);
+            out.push({ time: sec, text: text || '♪' });
+          }
+        } else if (!/^\[(ti|ar|al|by|offset):/i.test(line)) {
+          out.push({ time: null, text: text });
+        }
+      }
+      out.sort(function (a, b) {
+        if (a.time === null) return 1;
+        if (b.time === null) return -1;
+        return a.time - b.time;
+      });
+      return out;
+    }
+
+    function renderLyrics() {
+      lyricsLines = parseLrc(tracks[index] && tracks[index].lrc);
+      activeLyricIdx = -1;
+      fsLyrics.innerHTML = '';
+      if (!lyricsLines.length) {
+        fsLyrics.innerHTML = '<div class="mp-lyric-empty">暂无歌词<br><span style="font-size:12px;opacity:0.75">在 public/music/ 放入与 mp3 同名的 .lrc 文件即可显示歌词</span></div>';
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      lyricsLines.forEach(function (ln, i) {
+        var div = document.createElement('div');
+        div.className = 'mp-lyric-line';
+        div.textContent = ln.text;
+        div.setAttribute('data-lidx', String(i));
+        div.addEventListener('click', function () {
+          if (ln.time !== null) {
+            audio.currentTime = ln.time;
+            if (audio.paused) play();
+          }
+        });
+        frag.appendChild(div);
+      });
+      fsLyrics.appendChild(frag);
+    }
+
+    function syncLyricTime() {
+      if (!lyricsLines.length || lyricsLines[0].time === null) return;
+      var cur = audio.currentTime || 0;
+      var found = -1;
+      for (var i = 0; i < lyricsLines.length; i++) {
+        if (lyricsLines[i].time !== null && lyricsLines[i].time <= cur + 0.15) found = i;
+        else if (lyricsLines[i].time !== null) break;
+      }
+      if (found !== activeLyricIdx) {
+        activeLyricIdx = found;
+        var nodes = fsLyrics.querySelectorAll('.mp-lyric-line');
+        nodes.forEach(function (n, k) { n.classList.toggle('active', k === found); });
+        if (found >= 0 && nodes[found] && fsLyricsBox && !fsLyricsBox.classList.contains('tab-hidden')) {
+          var el = nodes[found];
+          var target = el.offsetTop - fsLyricsBox.clientHeight / 2 + el.offsetHeight / 2;
+          fsLyricsBox.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+        }
+      }
+    }
+
     function renderTrack(i) {
       index = (i + tracks.length) % tracks.length;
       var t = tracks[index];
@@ -121,6 +302,26 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       box.querySelectorAll('.pl-item').forEach(function (el, k) {
         el.classList.toggle('active', k === index);
       });
+      // 同步全屏层
+      if (fsCover) {
+        fsCover.src = t.cover;
+        fsBg.style.backgroundImage = "url('" + t.cover + "')";
+        fsTitle.textContent = t.title;
+        fsArtist.textContent = t.artist;
+        fsAlbum.textContent = t.album || '';
+        fsProg.value = 0;
+        fsCur.textContent = '0:00';
+        fsDur.textContent = t.duration ? fmt(t.duration) : '0:00';
+      }
+      if (fsListBox) {
+        fsListBox.querySelectorAll('.mp-fs-track').forEach(function (el, k) {
+          el.classList.toggle('active', k === index);
+          var nowEl = el.querySelector('.mp-fs-track-now');
+          if (nowEl) nowEl.textContent = k === index ? '♪' : '';
+        });
+      }
+      renderLyrics();
+      saveState();
     }
 
     function setPlayingUI(playing) {
@@ -128,6 +329,10 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       playIcon.innerHTML = playing
         ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
         : '<path d="M8 5v14l11-7z"/>';
+      if (fsPlayIcon) {
+        fsPlayIcon.innerHTML = playIcon.innerHTML;
+        fsLayer.classList.toggle('playing', playing);
+      }
     }
 
     function play() {
@@ -143,6 +348,7 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
         renderTrack(st.index);
         audio.volume = typeof st.volume === 'number' ? st.volume : 0.8;
         vol.value = audio.volume;
+        if (fsVol) fsVol.value = audio.volume;
         audio.addEventListener('loadedmetadata', function once() {
           audio.removeEventListener('loadedmetadata', once);
           if (st.time && st.time < (audio.duration || st.time + 1)) {
@@ -154,6 +360,8 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
           }
         });
         audio.load();
+      } else {
+        renderTrack(0);
       }
     } catch (e) {}
 
@@ -168,6 +376,11 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
       saveState();
     });
     nextBtn.addEventListener('click', function () {
+      if (loopMode === 'one') {
+        audio.currentTime = 0;
+        play();
+        return;
+      }
       var wasPlaying = !audio.paused || restoredPlaying;
       renderTrack(index + 1);
       if (wasPlaying) play();
@@ -175,39 +388,121 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     });
     audio.addEventListener('play', function () { setPlayingUI(true); });
     audio.addEventListener('pause', function () { setPlayingUI(false); saveState(); });
-    audio.addEventListener('ended', function () { nextBtn.click(); });
+    audio.addEventListener('ended', function () {
+      if (loopMode === 'one') { audio.currentTime = 0; play(); return; }
+      nextBtn.click();
+    });
     audio.addEventListener('timeupdate', function () {
       if (audio.duration) {
-        prog.value = Math.round((audio.currentTime / audio.duration) * 1000);
+        var v = Math.round((audio.currentTime / audio.duration) * 1000);
+        prog.value = v;
         curEl.textContent = fmt(audio.currentTime);
         durEl.textContent = fmt(audio.duration);
+        fsProg.value = v;
+        fsCur.textContent = fmt(audio.currentTime);
+        fsDur.textContent = fmt(audio.duration);
       }
+      syncLyricTime();
     });
     prog.addEventListener('input', function () {
       if (audio.duration) audio.currentTime = (prog.value / 1000) * audio.duration;
     });
-    vol.addEventListener('input', function () { audio.volume = parseFloat(vol.value); saveState(); });
+    vol.addEventListener('input', function () { audio.volume = parseFloat(vol.value); fsVol.value = vol.value; saveState(); });
 
     function flipList() {
       if (box.classList.contains('collapsed')) box.classList.remove('collapsed');
       listBox.classList.toggle('open');
     }
     listBtn.addEventListener('click', flipList);
-    toggleList.addEventListener('click', flipList);
+
+    // ---------- 第三层：全屏开关 ----------
+    function setMobileTab(which) {
+      var showLyrics = which === 'lyrics';
+      fsLyricsBox.classList.toggle('tab-hidden', !showLyrics);
+      fsListBox.classList.toggle('tab-hidden', showLyrics);
+      fsTabLyrics.classList.toggle('active', showLyrics);
+      fsTabList.classList.toggle('active', !showLyrics);
+      fsTabLyrics.setAttribute('aria-selected', String(showLyrics));
+      fsTabList.setAttribute('aria-selected', String(!showLyrics));
+      if (showLyrics) syncLyricTime();
+    }
+    function openFullscreen(tab) {
+      setMobileTab(tab || 'lyrics');
+      fsLayer.classList.add('open');
+      fsLayer.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(function () { syncLyricTime(); }, 60);
+    }
+    function closeFullscreen() {
+      fsLayer.classList.remove('open');
+      fsLayer.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+    }
+    window.__openMusicFullscreen = openFullscreen;
+
+    toggleList.addEventListener('click', function () { openFullscreen('lyrics'); });
+    expandBtn.addEventListener('click', function (e) { e.stopPropagation(); openFullscreen('lyrics'); });
+    fsClose.addEventListener('click', closeFullscreen);
+    fsLayer.addEventListener('click', function (e) { if (e.target === fsLayer) closeFullscreen(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && fsLayer.classList.contains('open')) closeFullscreen();
+    });
+
+    // 左侧导航「音乐播放」点击直接进入全屏（不跳页面）
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest && e.target.closest('a[href$="/resources/#music"], a[data-open-music]');
+      if (link) {
+        e.preventDefault();
+        openFullscreen('lyrics');
+        // 顺手收起手机导航抽屉（若开着）
+        var mask = document.getElementById('navDrawerMask');
+        var panel = document.getElementById('navDrawerPanel');
+        if (mask) mask.classList.remove('open');
+        if (panel) panel.classList.remove('open');
+      }
+    });
+
+    // 全屏内部控制
+    fsPlay.addEventListener('click', function () {
+      if (audio.paused) play(); else audio.pause();
+      saveState();
+    });
+    fsPrev.addEventListener('click', function () { prevBtn.click(); });
+    fsNext.addEventListener('click', function () { nextBtn.click(); });
+    fsProg.addEventListener('input', function () {
+      if (audio.duration) audio.currentTime = (fsProg.value / 1000) * audio.duration;
+    });
+    fsVol.addEventListener('input', function () { audio.volume = parseFloat(fsVol.value); vol.value = fsVol.value; saveState(); });
+    fsMode.addEventListener('click', function () {
+      loopMode = loopMode === 'list' ? 'one' : 'list';
+      fsMode.textContent = loopMode === 'one' ? '单曲' : '顺序';
+      fsMode.classList.toggle('active', loopMode === 'one');
+    });
+    fsTabLyrics.addEventListener('click', function () { setMobileTab('lyrics'); });
+    fsTabList.addEventListener('click', function () { setMobileTab('list'); });
+
+    fsListBox.querySelectorAll('.mp-fs-track').forEach(function (el) {
+      el.addEventListener('click', function () {
+        renderTrack(parseInt(el.getAttribute('data-index') || '0', 10));
+        play();
+        saveState();
+        // 手机上点完歌单歌曲后切到歌词看效果
+        if (window.innerWidth < 860) setMobileTab('lyrics');
+      });
+    });
+
     collapseBtn.addEventListener('click', function () {
       box.classList.toggle('collapsed');
       listBox.classList.remove('open');
     });
     listBox.querySelectorAll('.pl-item').forEach(function (el) {
       el.addEventListener('click', function () {
-        var wasPlaying = !audio.paused || restoredPlaying;
         renderTrack(parseInt(el.getAttribute('data-index') || '0', 10));
-        if (wasPlaying || true) play();
+        play();
         saveState();
       });
     });
 
-    // 监听播放状态并同步 localStorage（跨页持续播放靠外层 transition:persist）
     window.addEventListener('beforeunload', saveState);
     document.addEventListener('visibilitychange', function () { if (document.hidden) saveState(); });
   })();
