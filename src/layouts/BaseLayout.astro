@@ -217,7 +217,14 @@ const navHTML = navItems
         window.__siteNavBound = true;
 
         document.addEventListener('click', function (e) {
-          var t = e.target.closest && e.target.closest('#themeBtnMobile, #themeBtnDesktop, #themeBtnDrawer');
+          var ct = e.target.closest && e.target.closest('.callout-toggle');
+          if (ct && ct.parentElement) {
+            var open = ct.parentElement.classList.toggle('open');
+            ct.parentElement.classList.toggle('collapsed', !open);
+            var arr = ct.querySelector('.callout-arrow-text');
+            if (arr) arr.textContent = open ? '▾' : '▸';
+          }
+          var t = e.target.closest && e.target.closest && e.target.closest('#themeBtnMobile, #themeBtnDesktop, #themeBtnDrawer');
           if (t) {
             var nextDark = document.documentElement.dataset.theme !== 'dark';
             window.__applyTheme(nextDark, true);

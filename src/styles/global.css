@@ -1265,3 +1265,8 @@ img {
   margin: 0 !important;
   height: 20px !important;
 }
+
+.callout-collapsible.collapsed > .callout-body { display: none; }
+.callout .callout-body > p:first-child { margin-top: 0; }
+.callout .callout-body > p:last-child { margin-bottom: 0; }
+:root[data-theme="dark"] .callout { background-color: rgba(20, 28, 44, 0.55); }
