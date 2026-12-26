@@ -1,16 +1,236 @@
 [
   {
-    "title": "Sky Pad · 试听示例",
-    "artist": "网站合成示例（放入 mp3 后自动替换）",
-    "album": "Demo",
-    "src": "/ahhhhhn0Q932/music/_demo-sky-pad.wav",
-    "cover": "/ahhhhhn0Q932/music/covers/_demo-1.png"
+    "title": "Beautiful Morning",
+    "artist": "Nishimura Yukie",
+    "album": "Beautiful Morning",
+    "duration": 218.67102040816326,
+    "src": "/ahhhhhn0Q932/music/Beautiful%20Morning.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/56f95be3b9.jpg",
+    "lrc": ""
   },
   {
-    "title": "Night Calm · 试听示例",
-    "artist": "网站合成示例（放入 mp3 后自动替换）",
-    "album": "Demo",
-    "src": "/ahhhhhn0Q932/music/_demo-night-calm.wav",
-    "cover": "/ahhhhhn0Q932/music/covers/_demo-2.png"
+    "title": "Die For You",
+    "artist": "VALORANT, Grabbitz",
+    "album": "Die For You",
+    "duration": 218.69714285714286,
+    "src": "/ahhhhhn0Q932/music/Die%20For%20You.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/dde9b0dd34.jpg",
+    "lrc": "[00:06.78] Time slows down when it can get no worse\n[00:11.96] I can feel it running out on me\n[00:16.62] I don't want these to be my last words\n[00:21.87] All forgotten 'cause that's all they'll be\n[00:26.92] Now there's only one thing I can do\n[00:31.86] Fight until the end like I promised to\n[00:37.10] Wishing there was something left to lose\n[00:42.17] This could be the day I die for you\n[00:47.23] What do you see before it's over?\n[00:52.26] Blinding flashes getting closer\n[00:57.26] Wish that I had something left to lose\n[01:02.31] This could be the day I die for you\n[01:07.49] This could be the day I die for you\n[01:17.53] This could be the day I die for you\n[01:27.42] This could be the day\n[01:31.57] Everything I know, everything I hold tight\n[01:34.02] When to let it go, when to make 'em all fight\n[01:36.43] When I'm in control, when I'm out of my mind\n[01:39.04] When I gotta live, when I gotta die, gotta die\n[01:41.73] Everything I know, everything I hold tight\n[01:44.09] When to let it go, when to make 'em all fight\n[01:46.59] When I'm in control, when I'm out of my mind\n[01:49.09] When I gotta live, when I gotta die\n[01:58.06] This could be the day I die for you\n[02:02.06] Everything I know, everything I hold tight\n[02:04.13] When to let it go, when to make 'em all fight\n[02:06.84] When I'm in control, when I'm out of my mind (this could be the day)\n[02:09.34] When I gotta live, when I gotta die\n[02:24.52] Feeling like there's nothing I can do\n[02:29.57] This could be the end it's mine to choose\n[02:34.49] It's taken me my lifetime just to prove\n[02:39.50] This could be the day I die for you\n[02:44.54] Don't let it be the day\n[02:52.20] What do you see before it's over?\n[02:57.27] Blinding flashes getting closer\n[03:02.46] Sacrificing everything I knew\n[03:07.37] This could be the day I die for you\n[03:17.37] This could be the day I die for you\n[03:21.23] Everything I know, everything I hold tight\n[03:23.90] When to let it go, when to make 'em all fight\n[03:26.33] When I'm in control, when I'm out of my mind (don't let it be the day)\n[03:28.80] When I gotta live, when I gotta die"
+  },
+  {
+    "title": "Don't Say",
+    "artist": "Hoang, Nevve",
+    "album": "Don't Say",
+    "duration": 182.12571428571428,
+    "src": "/ahhhhhn0Q932/music/Don't%20Say.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/ddb330f757.jpg",
+    "lrc": "[00:03.11] Yesterday (oh-oh)\n[00:06.57] We were only kids, could never fade away\n[00:13.20] Running through the wind and pouring rain\n[00:17.55] Memories at the door\n[00:20.84] Burning bright from long before\n[00:24.15] We don't talk anymore\n[00:27.57] What are we fighting for?\n[00:30.07] I went my way\n[00:33.34] You went sideways\n[00:36.77] We were always running out of time\n[00:41.77] Don't say we didn't try\n[00:43.48] Don't say we could ever\n[00:46.94] Be the same together (don't say we didn't try)\n[00:50.13] We're not what we used to be\n[00:54.98] Don't say you wanted me\n[01:08.56] Don't say you wanted me\n[01:21.92] Don't say you wanted me\n[01:25.47] Seasons change (oh-oh)\n[01:28.92] I kept getting colder\n[01:31.26] Breathing shades of grey\n[01:35.30] You were climbing higher, you'd say\n[01:39.77] Memories at the door\n[01:43.03] Burning bright from long before\n[01:46.56] We don't talk anymore\n[01:49.76] What are we fighting for?\n[01:52.41] I went my way\n[01:55.69] You went sideways\n[01:59.03] We were always running out of time\n[02:03.72] Don't say we didn't try\n[02:05.87] Don't say we could ever\n[02:09.22] Be the same together (don't say we didn't try)\n[02:12.43] We're not what we used to be\n[02:17.34] Don't say you wanted me\n[02:30.63] Don't say you wanted me\n[02:44.29] Don't say you wanted me\n[02:57.49] Don't say you wanted me"
+  },
+  {
+    "title": "Faded Light",
+    "artist": "PYLOT",
+    "album": "Solai",
+    "duration": 333.8448979591837,
+    "src": "/ahhhhhn0Q932/music/Faded%20Light.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/423f63dada.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Fading Wind",
+    "artist": "Feint",
+    "album": "Fading Wind",
+    "duration": 295.2097959183673,
+    "src": "/ahhhhhn0Q932/music/Fading%20Wind.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/9f2d4b0e78.jpg",
+    "lrc": "[id: n3wd5tt]\n[ar: Feint]\n[al: Monstercat Uncaged, Vol. 11]\n[ti: Fading Wind]\n[length: 04:55]\n[00:44.41]Two strings of light, something familiar\n[00:49.95]Do you remember the lull of the blinding light?\n[00:55.64]A flash of clarity, two became one\n[00:59.58]Another dawn has yet to come\n[01:04.95]But in the fading wind\n[01:07.79]I heard a thousand dreams collide\n[01:10.62]Will you make it back again?\n[01:13.38]Will you make it back again?\n[01:16.33]And in those tired eyes\n[01:18.98]I saw a thousand worlds collapse\n[01:21.56]We'll make it back again\n[01:24.33]We'll make it back\n[01:27.70]\n[01:49.27]But in the fading wind\n[01:52.27]I heard a thousand dreams collide\n[01:54.75]Will you make it back again?\n[01:57.56]Will you make it back again?\n[02:00.46]And in those tired eyes\n[02:03.05]I saw a thousand worlds collapse\n[02:05.86]We'll make it back again\n[02:08.52]We'll make it back\n[02:12.74]\n[02:57.19]Caught in between, I'll see you there\n[03:02.33]Can you remember the draw of the longing stare?\n[03:07.45]An end of all we knew, a muffled warning\n[03:12.74]But we've come too far, come too far\n[03:17.48]But in the fading wind\n[03:20.33]I heard a thousand dreams collide\n[03:23.02]Will you make it back again?\n[03:25.74]Will you make it back again?\n[03:28.50]And in those tired eyes\n[03:31.48]I saw a thousand worlds collapse\n[03:33.97]We'll make it back again\n[03:36.72]We'll make it back\n[03:40.23]"
+  },
+  {
+    "title": "His Theme",
+    "artist": "Toby Fox",
+    "album": "UNDERTALE Soundtrack",
+    "duration": 121.75673469387755,
+    "src": "/ahhhhhn0Q932/music/His%20Theme.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/8b22eead6f.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Hurricane",
+    "artist": "BUNT., HON, SMBDY",
+    "album": "Hurricane",
+    "duration": 232.3069387755102,
+    "src": "/ahhhhhn0Q932/music/Hurricane.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/e147e056cd.jpg",
+    "lrc": "[00:21.72] Look at me the way you do\n[00:25.52] Is it magic or the lighting?\n[00:27.88] Is it something that I'm fighting?\n[00:29.98] When you look at me the way you do\n[00:34.30] All the feelings sitting under\n[00:36.30] Now I'm saying it's no wonder\n[00:38.86] I'm here\n[00:40.43] In the middle of the night\n[00:41.86] In the middle of the night\n[00:42.82] I swear\n[00:44.25] That I'll never say goodbye\n[00:45.95] That I'll never say goodbye\n[00:47.28] I can't\n[00:48.67] Can't ever see a time\n[00:49.76] When you and I aren't you and I\n[00:51.87] Baby, I\n[00:53.16] Don't know what else to do\n[00:55.62] It's almost like you\n[00:56.71] Hit me like a hurricane\n[00:59.55] Every time you say my name\n[01:01.54] I can feel it in my body\n[01:03.58] Baby, stop me or I might\n[01:05.65] Not make another day\n[01:07.89] Don't turn away\n[01:08.72] Just say you got me, you got me\n[01:11.58] 'Cause I don't want this hurricane to end\n[01:35.63] Looking at a photograph\n[01:39.98] Is it crazy that I miss you\n[01:41.65] Got me staring at your picture\n[01:44.23] When you told me that you loved me back\n[01:48.47] All the feelings out from under\n[01:50.57] Now I'm saying it's no wonder\n[01:53.05] I'm here\n[01:54.16] In the middle of the night\n[01:55.86] In the middle of the night\n[01:57.15] I swear\n[01:58.56] That I'll never say goodbye\n[02:00.12] That I'll never say goodbye\n[02:01.59] I can't\n[02:02.93] Can't ever see a time\n[02:04.05] When you and I aren't you and I\n[02:05.64] Baby, I\n[02:07.68] Don't know what else to do\n[02:09.53] It's almost like you\n[02:10.82] Hit me like a hurricane\n[02:13.54] Every time you say my name\n[02:15.60] I can feel it in my body\n[02:17.68] Baby, stop me or I might\n[02:19.87] Not make another day\n[02:22.13] Don't turn away\n[02:22.94] Just say you got me, you got me\n[02:25.82] 'Cause I don't want this hurricane to end\n[02:28.51] End, end\n[02:34.39] 'Cause I don't want this hurricane to\n[02:36.81] End, end\n[03:00.73] 'Cause I don't want this hurricane to end"
+  },
+  {
+    "title": "III",
+    "artist": "Athletics",
+    "album": "Who You Are Is Not Enough",
+    "duration": 370.494693877551,
+    "src": "/ahhhhhn0Q932/music/III.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/e3281fda9b.jpg",
+    "lrc": "[ti:III]\n[ar:Athletics]\n[al:Who You Are Is Not Enough]\n[ed:4]\n[rt:20]\n[ml:0|0]\n[00:00.000]III - Athletics\n[00:57.220]I read your note and I know just what you want to hear\n[01:10.320]It hurts less over time but I'm not getting stronger\n[01:16.390]I just leave pieces behind\n[01:20.450]And I can only fall so many times before I'm broke unrecognizable\n[01:37.040][02:15.660][02:28.490][02:42.190]\n[02:05.230]Now all I've left to give is the piece that still remains\n[02:18.630]And you bring the pieces back\n[02:22.600]Love it only reconstructs the pain\n[02:32.420]As time fails to elapse I'm finding you were everything to me\n[02:46.190]Now my future and my past are ending tragically the same\n[06:05.000]-- AutoLyric (http:"
+  },
+  {
+    "title": "Interlinked",
+    "artist": "Lonely Lies, GOLDKID$",
+    "album": "Interlinked",
+    "duration": 206.7069387755102,
+    "src": "/ahhhhhn0Q932/music/Interlinked.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/2bb62d6c8c.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Last Shot",
+    "artist": "VALORANT; templuv; 347aidan",
+    "album": "Last Shot",
+    "duration": 186.912,
+    "src": "/ahhhhhn0Q932/music/Last%20Shot.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/cf333e7003.jpg",
+    "lrc": "[00:16.39] Smoke in my vision, so hazy\n[00:19.65] Shots in the dark can't make me fall\n[00:22.84] Decisions in the past what made me\n[00:24.90] All these eyes on me, can't breathe\n[00:27.39] Gotta keep from falling\n[00:30.02] I've been running, but the past keeps calling\n[00:33.48] Took a risk even though it might hurt me\n[00:36.65] But the fire in my chest keeps burning\n[00:40.02] I'ma prove I deserve it\n[00:42.81] Catch a breath, count to ten\n[00:46.12] Take a sec, stomach feeling nauseous\n[00:49.59] Say I'm fine, lie again\n[00:52.97] These thoughts weighing on my conscience\n[00:54.95] I think I'm sick of myself\n[00:56.34] Too hot-headed, don't need no help\n[00:57.81] I heard you talking, that's funny\n[00:59.55] I got your bullet right over my belt\n[01:01.20] Catch me walking through the flames\n[01:02.88] No one in my way\n[01:04.46] Nothing else has really changed\n[01:06.48] Just the biggest stage, I got\n[01:09.24] Smoke in my vision, so hazy\n[01:12.68] Shots in the dark can't make me fall\n[01:16.02] Decisions in the past what made me\n[01:18.15] All these eyes on me, can't breathe\n[01:20.56] Gotta keep from falling (falling)\n[01:23.11] I've been running, but the past keeps calling (calling)\n[01:26.25] Took a risk even though it might hurt me\n[01:29.75] But the fire in my chest keeps burning (burning)\n[01:33.03] I'ma prove I deserve it\n[01:48.78] Voices in my head keep talking\n[01:51.64] Nothing in my way could stop this\n[01:55.39] I've been living life too cautious\n[01:58.42] Never want to be forgotten\n[02:01.74] Right now, I gotta be all in\n[02:05.08] They all wanna see me falling\n[02:08.55] I've been in my head\n[02:12.43] For a little too long now\n[02:15.03] One more bullet in the chamber\n[02:19.88] I better make this shot count (make this shot count)\n[02:30.46] But I won't be falling\n[02:33.05] I've been running, but the past keeps calling\n[02:36.48] Took a risk even though it might hurt me\n[02:39.73] But the fire in my chest keeps burning\n[02:43.01] I'ma prove that I won't be falling\n[02:46.51] I've been running, but the past keeps calling\n[02:49.84] Took a risk even though it might hurt me\n[02:53.16] But the fire in my chest keeps burning\n[02:56.32] I'ma prove I deserve it"
+  },
+  {
+    "title": "Lost Memory",
+    "artist": "Narvent",
+    "album": "LostMemory",
+    "duration": 175.15102040816328,
+    "src": "/ahhhhhn0Q932/music/Lost%20Memory.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/09920e0370.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Lost and Found",
+    "artist": "XdrianGM",
+    "album": "Broken Dreams",
+    "duration": 195.84,
+    "src": "/ahhhhhn0Q932/music/Lost%20and%20Found.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/faaf8a40bd.jpg",
+    "lrc": "刘艺涵@讯飞音乐\n[00:00.86]未经著作权人书面许可，严禁以任何方式(包括翻唱，翻录，混音等)使用或发布。未经授权，本作品禁止用于人工智能(AI)的训练，模仿，学习，生成等相关活动。违者必究!\n[00:00.95]Your perfume still lingers here tonight\n[00:03.81]今晚这里依然残留着你的香气\n[00:04.00]Your words keep spinning circles in my head\n[00:06.94]你的话一直在我的脑海里打转\n[00:07.46]One little look and I lose control\n[00:10.08]只要你一个眼神，我就失去了控制\n[00:10.58]Another late night\n[00:12.01]又是一个深夜\n[00:12.45]I wait for your call\n[00:13.95]我依然在等你的电话\n[00:14.32]I'm feeling up up down down\n[00:16.81]一颗心起起落落\n[00:17.00]Round and round\n[00:17.56]绕着你兜兜转转\n[00:17.69]My mind says\n[00:18.45]脑海里两个声音\n[00:18.64]Go, go, stay, stay\n[00:19.63]一个叫我走 一个叫我留下\n[00:19.81]Lost and found\n[00:20.94]在迷失与找回之间徘徊\n[00:21.06]I stay here waiting for you\n[00:22.87]我依然留在这里等你\n[00:23.06]Through day and night\n[00:24.30]从白天等到黑夜\n[00:24.49]You're letting go\n[00:25.61]你正在慢慢放手\n[00:25.86]I can't let you go\n[00:27.62]我却始终无法放开你\n[00:41.69]I keep it on the low\n[00:44.49]我一直把这份心意藏在心底\n[00:45.67]But you already know\n[00:47.67]但你其实早就知道\n[00:48.85]I just play it cool\n[00:50.98]我只是假装若无其事\n[00:52.53]You can see right through me\n[00:54.52]可你早已看穿了我\n[00:55.15]I hold my words back\n[00:58.21]我把想说的话咽了回去\n[00:59.51]I'm scared you'll say no (scared you'll say no)\n[01:02.80]我害怕你会拒绝我（害怕你会说不）\n[01:03.24]Then what do I do\n[01:04.36]那我又该怎么办呢\n[01:06.80]I feel the silence grow\n[01:09.04]我感觉沉默正在一点点蔓延\n[01:10.09]It fades into the dark\n[01:12.35]最后渐渐消失在黑暗里\n[01:13.40]You sleep on my side\n[01:15.00]你睡在我的身旁\n[01:15.04]But feel miles away\n[01:17.52]却让我觉得你远在天边\n[01:19.56]You're on my mind\n[01:20.39]你一直盘旋在我的脑海\n[01:20.58]I can't sleep at night\n[01:22.51]夜里我总是无法入睡\n[01:22.88]I can't read your eyes\n[01:24.06]我读不懂你的眼神\n[01:24.19]You won't tell me why\n[01:25.63]你也始终不肯告诉我为什么\n[01:26.06]Just one more touch\n[01:27.69]再给我一次轻轻的触碰\n[01:27.87]Then I'm losing time\n[01:29.25]我便又忘记了时间\n[01:29.51]Don't say it's over\n[01:30.50]不要说一切已经结束\n[01:30.69]Stay until daylight\n[01:32.00]至少陪我待到天亮\n[01:32.24]I'm feeling  up up down down\n[01:35.13]一颗心起起落落\n[01:35.17]Round and round\n[01:35.36]绕着你兜兜转转\n[01:35.95]My mind says\n[01:36.14]脑海里两个声音\n[01:36.82]Go, go, stay, stay\n[01:38.29]一个叫我走 一个叫我留下\n[01:38.40]Lost and found\n[01:39.22]在迷失与找回之间徘徊\n[01:39.41]I stay here waiting for you\n[01:41.46]我依然留在这里等你\n[01:41.64]hrough day and night\n[01:42.58]从白天等到黑夜\n[01:42.76]You're letting go\n[01:44.08]你正在慢慢放手\n[01:44.20]I can't let you go\n[01:45.63]我却始终无法放开你\n[02:00.79]The room is turning blue\n[02:02.51]房间渐渐染上了蓝色\n[02:03.39]The phone stays face down\n[02:05.71]手机依然屏幕朝下地放着\n[02:06.70]I still check the time\n[02:08.76]我还是忍不住一次次看时间\n[02:09.58]Like you'll change your mind\n[02:12.88]仿佛你随时都会改变主意\n[02:13.57]The words are getting cold\n[02:15.44]我们的言语渐渐冷了下来\n[02:16.32]My feelings stay inside\n[02:18.82]我的心意却依然藏在心底\n[02:19.81]We're closer than before\n[02:22.30]我们明明比从前更加亲近\n[02:23.79]But we can't go back now\n[02:25.49]却再也回不到从前了\n[02:25.74]I feel the silence grow\n[02:27.18]我感觉沉默正在一点点蔓延\n[02:28.05]It fades into the dark\n[02:30.41]最后渐渐消失在黑暗里\n[02:31.10]You sleep on my side\n[02:33.03]你睡在我的身旁\n[02:33.28]But feel miles away\n[02:35.40]却让我觉得你远在天边\n[02:37.59]You're on my mind\n[02:38.25]你一直盘旋在我的脑海\n[02:38.43]I can't sleep at night\n[02:40.00]夜里我总是无法入睡\n[02:40.62]I can't read your eyes\n[02:41.99]我读不懂你的眼神\n[02:42.24]You won't tell me why\n[02:43.48]你也始终不肯告诉我为什么\n[02:43.92]Just one more touch\n[02:45.22]再给我一次轻轻的触碰\n[02:45.47]Then I'm losing time\n[02:47.09]我便又忘记了时间\n[02:47.34]Don't say it's over\n[02:48.35]不要说一切已经结束\n[02:48.72]Stay until daylight\n[02:49.78]至少陪我待到天亮\n[02:50.03]I'm feeling  up up down down\n[02:52.77]一颗心起起落落\n[02:52.96]Round and round\n[02:54.01]绕着你兜兜转转\n[02:54.20]My mind says\n[02:55.01]脑海里两个声音\n[02:55.25]Go, go, stay, stay\n[02:56.25]一个叫我走 一个叫我留下\n[02:56.62]Lost and found\n[02:57.32]在迷失与找回之间徘徊\n[02:57.50]I stay here waiting for you\n[02:59.25]我依然留在这里等你\n[02:59.44]Through day and night\n[03:00.45]从白天等到黑夜\n[03:00.69]You're letting go\n[03:01.76]你正在慢慢放手\n[03:03.27]I can't let you go\n[03:04.63]我却始终无法放开你"
+  },
+  {
+    "title": "Lovely Picnic",
+    "artist": "Mitsukiyo",
+    "album": "Blue Archive Original Soundtrack Vol.3 ～Reaching for the precious time～",
+    "duration": 138.63183673469388,
+    "src": "/ahhhhhn0Q932/music/Lovely%20Picnic.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/d7fb44b352.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Sacred Play Secret Place",
+    "artist": "Matryoshka",
+    "album": "Laideronnette",
+    "duration": 317.592,
+    "src": "/ahhhhhn0Q932/music/Sacred%20Play%20Secret%20Place.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/8ac117f818.jpg",
+    "lrc": "[00:30.85]Gracefully sneaking up on me\n[00:36.37]They just want to tear my feathers\n[00:44.07]The golden light of the setting sun\n[00:51.64]Let me be a hypocrite again\n[00:58.47]I will be gone before long\n[01:02.07]I know I'm wrong\n[01:05.48]No matter how far I go, they find me out\n[01:14.73]I wish the gusts took away my gloom\n[01:21.24]I can't help this vague feeling\n[01:27.28]I feel so good, but I'm worn out\n[01:34.66]We'll be all right, don't look so sad\n[01:42.02]Confess my sin, conceal them all\n[01:49.37]Night will come soon and swallow everything\n[02:14.22]Quietly hiding in the grass\n[02:19.86]Hearing the leaves rustling\n[02:27.90]They're singing with a burning piano\n[02:34.57]It gives me cheap relief\n[02:40.53]I will be gone before long\n[02:45.66]I know I'm wrong\n[02:49.36]No matter how far I go, they find me out\n[02:58.21]I wish the gusts took away my gloom\n[03:04.59]I can't help this vague feeling\n[03:10.93]I feel so good, but I'm worn out\n[03:18.42]We'll be all right, don't look so sad\n[03:25.67]Confess my sin, conceal them all\n[03:33.02]Night will come soon and swallow everything\n[04:39.93]I feel so good\n[04:46.94]We'll be all right\n[04:54.33]Then, I give all up"
+  },
+  {
+    "title": "Signals",
+    "artist": "Lazer Boomerang",
+    "album": "After Hours Vol I",
+    "duration": 266.73632653061225,
+    "src": "/ahhhhhn0Q932/music/Signals.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/0785ec715b.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Travelers' encore",
+    "artist": "Andrew Prahlow",
+    "album": "Outer Wilds: Echoes of the Eye (Original Game Soundtrack)",
+    "duration": 229.584,
+    "src": "/ahhhhhn0Q932/music/Travelers'%20encore.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/3f369017f7.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "Weavers",
+    "artist": "Feint",
+    "album": "Weavers",
+    "duration": 292.44081632653064,
+    "src": "/ahhhhhn0Q932/music/Weavers.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/ad16e3d7b8.jpg",
+    "lrc": "[id: ngirzqiu]\n[ar: Feint]\n[al: Weavers - Single]\n[ti: Weavers]\n[length: 04:52]\n[00:44.83]Drifting in endless oceans\n[00:47.62]Promises of something better\n[00:50.57]A hundred days of silence\n[00:53.19]Finding something, anything\n[00:55.40]To keep us\n[00:57.31]From falling under\n[00:59.92]So till we meet again\n[01:02.82]Just know I'll come for you\n[01:05.90]So at the dark\n[01:07.69]We'll run\n[01:08.56]Bearing our tattered, woven hearts\n[01:11.36]And come the dawn\n[01:12.74]We'll be gone\n[01:14.21]So don't look away\n[01:15.17]Don't look away\n[01:17.01]And to the dark\n[01:18.12]We'll belong\n[01:19.64]Shoulder to shoulder, folded strong\n[01:22.24]And come the dawn\n[01:23.91]We'll be gone\n[01:25.05]So don't look away\n[01:26.18]Don't look away\n[01:28.05]\n[01:49.93]So at the dark\n[01:51.56]We'll run\n[01:52.65]Bearing our tattered, woven hearts\n[01:55.59]And come the dawn\n[01:56.92]We'll be gone\n[01:58.36]So don't look away\n[01:59.57]Don't look away\n[02:01.25]And to the dark\n[02:02.36]We'll belong\n[02:03.70]Shoulder to shoulder, folded strong\n[02:06.67]And come the dawn\n[02:07.93]We'll be gone\n[02:09.30]So don't look away\n[02:10.57]Don't look away\n[02:12.79]\n[02:56.35]So at the dark\n[02:57.72]We'll run\n[02:59.10]Bearing our tattered, woven hearts\n[03:01.75]And come the dawn\n[03:03.41]We'll be gone\n[03:04.57]So don't look away\n[03:05.61]Don't look away\n[03:07.06]And to the dark\n[03:08.78]We'll belong\n[03:10.09]Shoulder to shoulder, folded strong\n[03:12.77]And come the dawn\n[03:14.00]We'll be gone\n[03:15.53]So don't look away\n[03:16.61]Don't look away\n[03:18.75]\n[04:02.21]So at the dark\n[04:03.88]We'll run\n[04:05.10]Bearing our tattered, woven hearts\n[04:07.95]And come the dawn\n[04:09.35]We'll be gone\n[04:10.75]So don't look away\n[04:11.85]Don't look away\n[04:13.48]And to the dark\n[04:14.62]We'll belong\n[04:16.33]Shoulder to shoulder, folded strong\n[04:18.93]And come the dawn\n[04:20.29]We'll be gone\n[04:21.33]So don't look away\n[04:22.70]Don't look away\n[04:24.42]"
+  },
+  {
+    "title": "this is what winter feels like",
+    "artist": "JVKE",
+    "album": "this is what winter feels like",
+    "duration": 194.82122448979592,
+    "src": "/ahhhhhn0Q932/music/this%20is%20what%20winter%20feels%20like.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/e9cd26188a.jpg",
+    "lrc": "[00:12.93] (Co-, oh)\n[00:16.63] I hope you leave and don't come back\n[00:20.42] 'Cause I'm co-, oh\n[00:28.82] Baby, I'm co-, oh\n[00:37.30] Baby, I'm\n[00:39.52] Still cold\n[00:41.63] Cold like I'm seein' my breath\n[00:43.87] After the season you left\n[00:45.85] Baby, I'm stuck in my ways\n[00:47.32] They say the coldest hearts are hardest to break\n[00:49.33] That's probably how I ended up in this place\n[00:51.58] With no emotion left to process the pain\n[00:53.69] It's better this way (yeah)\n[00:56.00] Too numb to feel it burn\n[01:00.24] Too numb to let it hurt\n[01:04.56] I stare at my reflection\n[01:08.07] I don't recognize myself\n[01:12.60] I'm too numb to feel the pain\n[01:17.03] Too numb to feel a thing\n[01:21.39] You watched me bleed\n[01:23.48] I hope you leave and don't come back\n[01:27.27] 'Cause I'm co-, oh\n[01:35.63] Baby, I'm co-, oh\n[01:39.94] I hope you leave and don't come back\n[01:43.94] 'Cause I'm-\n[01:47.37] Call me on the phone, but I'm outta range\n[01:49.05] When I'm all up in the mountain ranges\n[01:50.89] And I know you won't put this on your playlist\n[01:52.89] Show your friends all mad I'm keepin' you nameless\n[01:54.93] I was down bad for you from the jump\n[01:56.76] Thought you were the one, now I gotta regain my trust\n[01:59.31] Matter fact, I don't trust no one, left me in the dust\n[02:02.08] Got me outta touch with emotions (yeah)\n[02:04.99] I'm too numb to feel the pain (too numb to feel the pain)\n[02:09.21] Too numb to feel a thing (ah)\n[02:13.58] You watched me bleed\n[02:15.50] I hope you leave and don't come back\n[02:19.45] 'Cause I'm co-, oh\n[02:23.85] I hope you leave and don't come back\n[02:27.85] 'Cause I'm co-, oh\n[02:32.28] You watched me freeze and turned your back on me\n[02:37.58] So don't hit my line (don't hit my line)\n[02:39.75] Don't waste your time (don't waste your time)\n[02:41.97] I'm too far gone\n[02:44.48] Yeah, I swear that I'm co-, oh\n[02:49.08] I hope you leave and don't come back\n[02:52.93] 'Cause I'm cold\n[02:57.23] I hope you leave and don't come back\n[03:01.18] 'Cause I'm cold\n[03:05.67] I hope you leave and don't come back\n[03:09.53] 'Cause I'm-"
+  },
+  {
+    "title": "半醒",
+    "artist": "ChiliChill",
+    "album": "半梦半醒",
+    "duration": 282.6,
+    "src": "/ahhhhhn0Q932/music/%E5%8D%8A%E9%86%92.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/822521c6df.jpg",
+    "lrc": "[ti:半醒]\n[ar:ChiliChill]\n[00:00.00]半醒 - ChiliChill\n[00:02.23]词：ChiliChill\n[00:04.02]曲：ChiliChill\n[00:05.81]Music：ChiliChill\n[00:05.83]Recording Studio：RisingToneStudio\n[00:05.84]Mastering Engineer：Ted Jensen\n[00:05.85]下雨了 你说走了\n[00:11.52]借的伞就不用还了\n[00:17.68]所以呢 故事 这样结束吗\n[00:29.68]感谢天气残忍的配合\n[00:37.44]刻意苦涩\n[00:40.81]可这剧本\n[00:43.33]像现在的我\n[00:46.35]都过时了\n[00:52.60]怎么不挽留\n[00:55.26]拦下 我的冲动\n[00:58.27]也不是没有过\n[01:01.22]拥抱以后又从头\n[01:04.58]雨停在半空\n[01:07.08]时间等你开口\n[01:10.07]可我转身以后\n[01:13.37]你却 沉默\n[01:40.85]拖箱上贴着\n[01:43.08]和你旅行的标签还没有扯\n[01:47.55]那个时候 明明像火一样炽热\n[01:53.31]下趟旅途的乘客\n[01:56.58]怎么只剩下我一个\n[02:03.75]怎么不挽留\n[02:06.37]拦下 我的冲动\n[02:09.35]也不是没有过\n[02:12.30]拥抱以后又从头\n[02:15.68]雨停在半空\n[02:18.18]时间等你开口\n[02:21.19]可我转身以后\n[02:25.04]你却 沉默\n[02:28.08]终于我才懂\n[02:51.85]笑的哭的错的对的终究结束了\n[02:57.74]酸的甜的冷的热的最后也定格\n[03:03.70]是谁还在依依不舍荏苒的青涩\n[03:09.00]还是成为了眼中藏着遗憾的人啊\n[03:20.82]以后的以后\n[03:23.45]这座城市上空\n[03:26.39]又多出了一首\n[03:29.35]没有结尾的情歌\n[03:32.71]记忆会褪色\n[03:35.28]我会把你忘了\n[03:38.22]可为何袖口\n[03:41.43]湿了\n[03:45.19]笑的哭的错的对的终究结束了\n[03:51.06]酸的甜的冷的热的最后也定格\n[03:57.21]是谁还在依依不舍荏苒的青涩"
+  },
+  {
+    "title": "向阳而生 (日出版)",
+    "artist": "Hua Chen Yu",
+    "album": "华晨宇日出演唱会特辑",
+    "duration": 702.552,
+    "src": "/ahhhhhn0Q932/music/%E5%90%91%E9%98%B3%E8%80%8C%E7%94%9F%20(%E6%97%A5%E5%87%BA%E7%89%88).mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/7334c8e55e.jpg",
+    "lrc": "[00:08.94] 生予绚烂 生予希望\n[00:16.04] 生予一切无常\n[00:22.89] 相信羁绊 相信微光\n[00:29.69] 相信一切如常\n[00:36.55] 白昼会变长 照亮心脏\n[00:43.44] 让万物生长 如是我们向阳\n[00:56.21] 沈醉过泥土的芬芳啊\n[01:01.83] 用最柔嫩青苔 换取一抹阳光\n[01:08.57] 然后自然老去吧 别再依依惜别了\n[01:15.55] 可我仍爱著那道晚霞\n[01:23.65] 我看过他青涩的藤啊\n[01:29.20] 匆匆长在人海 被风吹著流浪\n[01:36.16] 更多阴晴不定的 还是阳光灿烂呢\n[01:42.80] 只是他总是笑而不答\n[01:50.99] 就让温暖驱散迷雾\n[01:58.96] 给尘世一场风暴\n[02:05.78] 看远方万众期冀\n[02:09.77] 跃起地那一颗太阳\n[02:18.23] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[02:24.32] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[02:31.98] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[02:37.77] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[02:45.54] 多闪耀\n[03:13.36] 我看到久违的晴朗啊\n[03:18.91] 又在黎明醒来 万亿爱中生长\n[03:25.86] 长出轻盈的云朵 长出柔美的山色\n[03:32.68] 长出世界本来的喧哗\n[03:40.86] 寻一颗未萌的渺小啊\n[03:46.45] 随著青翠未来 升入辽阔云霄\n[03:53.23] 那些黑暗笼罩的 终将向阳而生呢\n[04:00.24] 也许生命早给我解答\n[04:08.20] 就让温暖将我救赎\n[04:15.98] 给心灵一场风暴\n[04:22.84] 当我们拼尽全力\n[04:26.70] 追逐过那一颗太阳\n[04:35.34] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[04:41.38] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[04:49.12] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[04:55.17] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[05:02.86] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[05:08.76] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[05:16.53] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[05:22.55] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[05:30.14] 我们曾默默承受\n[05:33.62] 破碎的山 呜咽的黑\n[05:37.05] 就在这长夜之后\n[05:40.51] 凝结一座新宇宙\n[05:43.71] 那太阳闪耀依旧\n[05:47.21] 照亮胚胎 照亮墓碑\n[05:50.52] 随无数生命漂流\n[05:53.93] 向阳而生\n[05:57.79] 我们曾默默承受\n[06:00.88] 破碎的山 呜咽的黑\n[06:04.48] 就在这长夜之后\n[06:07.66] 凝结一座新宇宙\n[06:11.20] 那太阳闪耀依旧\n[06:14.54] 照亮胚胎 照亮墓碑\n[06:18.14] 随无数生命漂流\n[06:21.47] 向阳而生\n[06:26.19] 我们彼此簇拥歌唱 (希望)\n[06:32.88] 你看荒芜之地那颗 (太阳)\n[06:40.01] 无论世界种下绝望 (希望)\n[06:46.90] 别哭你永远是我的 (太阳)\n[06:53.77] 我们彼此簇拥歌唱 (希望)\n[07:00.54] 你看荒芜之地那颗 (太阳)\n[07:07.29] 无论世界种下绝望 (希望)\n[07:14.09] 我看到太阳\n[07:26.54] Ha-ah-ah-ah-ah-hmm-hmm-mm-mm\n[07:33.40] Ha-ah-mm-ah-mm-mm-mm-mm\n[07:40.46] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[07:46.39] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[07:54.27] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[08:00.30] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[08:07.85] 我们曾默默承受\n[08:11.20] 破碎的山 呜咽的黑\n[08:14.72] 就在这长夜之后\n[08:18.10] 凝结一座新宇宙\n[08:21.62] 那太阳闪耀依旧\n[08:25.02] 照亮胚胎 照亮墓碑\n[08:28.31] 随无数生命漂流\n[08:31.63] 向阳而生\n[08:35.26] 我们曾默默承受\n[08:38.71] 破碎的山 呜咽的黑\n[08:42.23] 就在这长夜之后\n[08:45.42] 凝结一座新宇宙\n[08:48.95] 那太阳闪耀依旧\n[08:52.43] 照亮胚胎 照亮墓碑\n[08:55.96] 随无数生命漂流\n[08:59.21] 向阳而生\n[09:04.09] 我们彼此簇拥歌唱 (希望)\n[09:10.76] 你看荒芜之地那颗 (太阳)\n[09:17.78] 无论世界种下绝望 (希望)\n[09:24.69] 别哭你永远是我的 (太阳)\n[09:31.55] 我们彼此簇拥歌唱 (希望)\n[09:38.35] 你看荒芜之地那颗 (太阳)\n[09:44.94] 无论世界种下绝望 (希望)\n[09:51.85] 别哭你永远是我的 (太阳)\n[09:58.84] 我们彼此簇拥歌唱 (希望)\n[10:05.79] 你看荒芜之地那颗 (太阳)\n[10:12.64] 无论世界种下绝望 (希望)\n[10:19.22] 我看到太阳\n[10:26.67] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[10:32.72] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[10:40.53] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[10:46.54] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[10:54.16] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[11:00.17] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[11:07.90] Oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[11:13.88] Oh-oh-oh-oh-oh, oh-oh-oh-oh-oh-oh-oh-oh-oh-oh\n[11:21.53] 终闪耀"
+  },
+  {
+    "title": "晴朗的天空",
+    "artist": "RADWIMPS",
+    "album": "天気の子",
+    "duration": 133.69469387755103,
+    "src": "/ahhhhhn0Q932/music/%E6%99%B4%E6%9C%97%E7%9A%84%E5%A4%A9%E7%A9%BA.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/e868f370b8.jpg",
+    "lrc": ""
+  },
+  {
+    "title": "杀死那个石家庄人",
+    "artist": "万能青年旅店",
+    "album": "万能青年旅店",
+    "duration": 344.2938775510204,
+    "src": "/ahhhhhn0Q932/music/%E6%9D%80%E6%AD%BB%E9%82%A3%E4%B8%AA%E7%9F%B3%E5%AE%B6%E5%BA%84%E4%BA%BA.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/2f8c77114f.jpg",
+    "lrc": "[00:46.39] 傍晚六点下班\n[00:51.59] 换掉药厂的衣裳\n[00:56.99] 妻子在熬粥\n[01:01.82] 我去喝几瓶啤酒\n[01:05.63] 如此生活三十年\n[01:11.09] 直到大厦崩塌\n[01:16.05] 云层深处的黑暗啊\n[01:21.14] 淹没心底的景观\n[01:48.50] 在八角柜台\n[01:53.39] 疯狂的人民商场\n[01:58.82] 用一张假钞\n[02:03.98] 买一把假枪\n[02:07.65] 保卫她的生活\n[02:13.02] 直到大厦崩塌\n[02:17.92] 夜幕覆盖华北平原\n[02:22.92] 忧伤浸透她的脸\n[02:50.09] 河北师大附中\n[02:55.37] 乒乓少年背向我\n[03:00.65] 沉默地注视\n[03:05.54] 无法离开的教室\n[03:09.41] 生活在经验里\n[03:14.95] 直到大厦崩塌\n[03:19.70] 一万匹脱缰的马\n[03:24.98] 在他脑海中奔跑\n[04:11.76] 如此生活三十年\n[04:16.88] 直到大厦崩塌\n[04:21.74] 一万匹脱缰的马\n[04:26.98] 在他脑海中奔跑\n[04:32.42] 如此生活三十年\n[04:37.55] 直到大厦崩塌\n[04:42.56] 云层深处的黑暗啊\n[04:47.51] 淹没心底的景观"
+  },
+  {
+    "title": "直到大地变成一颗酸橙",
+    "artist": "塞壬唱片-MSR",
+    "album": "直到大地变成一颗酸橙OST",
+    "duration": 240.456,
+    "src": "/ahhhhhn0Q932/music/%E7%9B%B4%E5%88%B0%E5%A4%A7%E5%9C%B0%E5%8F%98%E6%88%90%E4%B8%80%E9%A2%97%E9%85%B8%E6%A9%99.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/ae9b7b8f9c.jpg",
+    "lrc": "监制：MSR Studio\n[00:19.00]Bass：黒川 柊悟 (KUROKAWA SHUGO)\n[00:22.00]All Other Instruments：平林佑人 (HIRABAYASHI YUTO)\n[00:26.00]Mixing & Mastering：塞壬唱片-MSR (Janfansy)\n[00:29.00]Beyond silent skies\n[00:31.00]Calling out to you\n[00:36.00]Through the endless blue\n[00:37.00]Carrying what is true\n[00:43.00]Across quiet nights\n[00:44.00]Holding every word\n[00:50.00]Through the fading dark\n[00:51.00]Still reaching out to you\n[00:57.00]Hearts untied\n[01:00.00]Scars run dry\n[01:03.00]Now I can say\n[01:07.00]Nothing pulls us away\n[01:10.00]We will let it go\n[01:13.00]We will drift away\n[01:17.00]空へと溶けていく\n[01:24.00]We will let it go\n[01:27.00]We will drift away together\n[01:31.00]旅の果てで伝えるんだ\n[01:51.00]Beyond distant days\n[01:53.00]Holding onto you\n[01:55.00](No matter where you are)\n[01:58.00]Amid shifting tides\n[02:00.00]Keeping something true\n[02:02.00](The words I kept for you)\n[02:05.00]Through the morning light\n[02:07.00]Still finding my way to you\n[02:11.00]Carried every word\n[02:15.00]Right where it belongs\n[02:32.00]Still I can hear you\n[02:36.00]Across every blue\n[02:39.00]Though we are far now\n[02:42.00]My voice reaches you\n[02:46.00]We will let it go\n[02:49.00]We will drift away\n[02:53.00]気づいたんだ\n[02:56.00]Nothing stands in the way\n[03:00.00]We will let it go\n[03:03.00]We will drift away\n[03:07.00]空へと溶けていく\n[03:13.00]We will let it go\n[03:17.00]We will drift away together\n[03:20.00]旅の果てで 君に届けよう\n[03:32.00]Right where we belong"
+  },
+  {
+    "title": "致以无名的抗争者",
+    "artist": "鸣潮先约电台, jixwang, Thena A, Tarokiki, VISION SOUND",
+    "album": "无名长诗",
+    "duration": 241.68,
+    "src": "/ahhhhhn0Q932/music/%E8%87%B4%E4%BB%A5%E6%97%A0%E5%90%8D%E7%9A%84%E6%8A%97%E4%BA%89%E8%80%85.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/cf49e76f8c.jpg",
+    "lrc": "吴瀚洋\n[00:11.585]Was it real\n[00:13.252]Was it mine\n[00:14.775]Was it worth it\n[00:18.123]Sometimes I feel\n[00:19.837]like a player\n[00:21.521]that struts and frets by the scripts\n[00:24.752]All i know is\n[00:26.427]my desire\n[00:27.725]and my love won't fade\n[00:30.428]I'll set a fire\n[00:33.225]burn fears to ashes\n[00:38.115]put some petals on my chest\n[00:41.100]right on the tear\n[00:44.436]I will just fall into that\n[00:47.389]sunset on the rusty sea\n[00:51.502]I'm a vessel, done its best\n[00:53.970]to contain their schemes\n[00:56.658]now all sounds are drowning with me\n[01:02.614]Through those rainbows, shadows\n[01:05.374]struggles, muddles\n[01:06.935]clearly I saw\n[01:08.699]my way to the destiny\n[01:12.122]There is something no one can take from me\n[01:16.503]On my laurel, my sword\n[01:18.560]my battles and\n[01:19.937]corals, sea foam\n[01:21.995]I have left my fingerprints\n[01:24.776]Pain slipped away in a heartbeat\n[01:29.412]I think I've finally found my peace\n[01:57.008]All the medals on my chest\n[01:59.927]are glimmering\n[02:03.432]A flash of light burns my eyes\n[02:06.266]making me ponder again\n[02:10.064]I burn the clouds\n[02:11.545]with all the fuel in my veins\n[02:15.197]But somehow\n[02:18.529]I linger in doubts\n[02:21.622]Through those rainbows, shadows\n[02:24.282]struggles, muddles\n[02:25.848]clearly I saw\n[02:27.842]my way to the destiny\n[02:31.131]There is something no one can take from me\n[02:35.445]All the bruises\n[02:36.635]are the clues\n[02:38.104]that lead me to\n[02:39.390]solution to my doubts and deepest fears\n[02:44.594]Glory's not all about winning\n[02:48.585]but blazing till the last minute\n[03:10.513]Through those rainbows, shadows\n[03:13.636]struggles, muddles\n[03:15.173]clearly I saw\n[03:16.935]my way to the destiny\n[03:20.155]There is something no one can take from me\n[03:24.733]All the bruises\n[03:26.015]are the clues\n[03:27.744]that lead me to\n[03:28.821]solution to my doubts and deepest fears\n[03:34.052]Glory's not all about winning\n[03:37.867]but blazing till the last minute"
+  },
+  {
+    "title": "酸橙色信笺",
+    "artist": "塞壬唱片-MSR",
+    "album": "酸橙色信笺",
+    "duration": 229.536,
+    "src": "/ahhhhhn0Q932/music/%E9%85%B8%E6%A9%99%E8%89%B2%E4%BF%A1%E7%AC%BA.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/aa55f8c2e7.jpg",
+    "lrc": "*Luna\n[00:03.00]Lyrics by：*Luna\n[00:03.00]Composed by：*Luna\n[00:04.00]Arranged by：*Luna\n[00:25.00]Soaring through the city again today\n[00:28.00]I get to see a smile again\n[00:31.00]Nothing in the world could take its place\n[00:36.00]Cutting through the gentle breeze\n[00:39.00]Resting in the sunlight's ease\n[00:42.00]Days like this mean so much more to me right now\n[00:48.00]God I wish these days would never fade away\n[00:54.00]A letter is a piece of the heart\n[00:57.00]That's where the story begins\n[01:00.00]Here you go (wow) my dear (wow)\n[01:06.00]It's the color of love\n[01:09.00]Sometimes the color of tears\n[01:12.00]Every shade lives inside the heart\n[01:15.00]I'll send them far and anywhere\n[01:18.00]Anywhere\n[01:31.00]I knew one day it all would fade away\n[01:34.00]Deep down I always knew\n[01:37.00]Still I live on with all the strength I have\n[01:42.00]Because I'm the only one\n[01:45.00]I'll take whoever I am\n[01:48.00]I don't ever give up on who I will be\n[01:54.00]It's my life\n[01:55.00]I don't want to live with regrets\n[02:00.00]All words are the spells of magic\n[02:03.00]Where courage first takes flight\n[02:06.00]Step forward (wow) with me (wow)\n[02:12.00]It is the voice of all joy\n[02:15.00]Sometimes the voice of sorrow\n[02:18.00]Every word born from these voices\n[02:21.00]I'll send them beyond the moon\n[02:24.00]Whisper me your memories\n[02:27.00]Tell me what makes you smile\n[02:30.00]I'll chase them through the distance\n[02:33.00]Bring them to you\n[02:35.00]So stay with me\n[02:37.00]Will you travel?\n[02:40.00]Will you travel with me?\n[02:55.00]Trace every piece\n[02:57.00]And let's fit them all together\n[03:00.00]Come on look (wow) you too (wow)\n[03:06.00]A letter is a piece of the heart\n[03:09.00]That's where the story begins\n[03:12.00]Here you go (wow) my dear (wow)\n[03:18.00]It's the color of love\n[03:21.00]Sometimes the color of tears\n[03:24.00]Every shade lives inside the heart\n[03:27.00]I'll send them far and anywhere\n[03:30.00]Anywhere"
+  },
+  {
+    "title": "黄昏之时",
+    "artist": "RADWIMPS",
+    "album": "君の名は。",
+    "duration": 172.06857142857143,
+    "src": "/ahhhhhn0Q932/music/%E9%BB%84%E6%98%8F%E4%B9%8B%E6%97%B6.mp3",
+    "cover": "/ahhhhhn0Q932/music/covers/ecdb6fb3d2.jpg",
+    "lrc": ""
   }
 ]

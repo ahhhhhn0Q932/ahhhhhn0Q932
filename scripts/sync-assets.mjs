@@ -98,6 +98,7 @@ if (userTracks.length > 0) {
     const stat = fs.statSync(full);
     let meta = { title: file.replace(/\.[^.]+$/, ''), artist: '未知歌手', album: '' };
     let coverUrl = '';
+    let embeddedLrc = '';
     try {
       const parsed = await mm.parseFile(full, { duration: true });
       if (parsed.common.title) meta.title = parsed.common.title;
@@ -112,18 +113,45 @@ if (userTracks.length > 0) {
         fs.writeFileSync(path.join(musicDir, 'covers', coverName), pic.data);
         coverUrl = `${base}/music/covers/${coverName}`;
       }
+      // 提取内嵌歌词：优先 TXXX:USLT（标准带时间轴 LRC），其次 lyrics-eng，再退标准 USLT/common.lyrics
+      const nativeTags = [
+        ...(parsed.native['ID3v2.3'] || []),
+        ...(parsed.native['ID3v2.4'] || []),
+      ];
+      const cleanLrcRaw = (s) => String(s || '').replace(/\r/g, '').split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
+      // music-metadata 对 TXXX 自定义标签生成的 id 形如 "TXXX:USLT"，value 直接为字符串
+      const lrcCandidates = [];
+      for (const t of nativeTags) {
+        const tagId = String(t.id || '');
+        const val = typeof t.value === 'string' ? t.value : (t.value?.text || '');
+        if (!val || typeof val !== 'string') continue;
+        if (tagId === 'TXXX:USLT' || tagId === 'USLT') lrcCandidates.unshift(val);
+        else if (/^TXXX:(lyrics?|lrc|lyrics-eng)/i.test(tagId)) lrcCandidates.push(val);
+      }
+      // 取包含最多时间轴标签的候选（避免被多段碎片或纯制作名单误导）
+      const scoreOf = (s) => (s.match(/\[\d+:\d+/g) || []).length * 1000 + s.length;
+      lrcCandidates.sort((a, b) => scoreOf(b) - scoreOf(a));
+      embeddedLrc = cleanLrcRaw(lrcCandidates[0] || parsed.common.lyrics?.[0]?.text || '');
+      // 如果内嵌是纯文本没有时间标签，而外部的同名 .lrc 带时间轴，则优先外部时间轴
     } catch (err) {
       console.warn('[sync-assets] 读取音乐标签失败（不影响播放）:', file, err.message);
     }
     const override = manualMeta[file] || {};
-    // 读取歌词：优先 playlist.json 中内嵌 lrc，其次同名 .lrc 文件
-    let lrcText = override.lrc || '';
-    if (!lrcText) {
+    // 歌词优先级：playlist.json 指定 lrc > 同名 .lrc 文件（若带时间轴） > MP3 内嵌歌词
+    let externalLrc = '';
+    if (override.lrc) {
+      externalLrc = override.lrc;
+    } else {
       const lrcFile = override.lrcFile || file.replace(/\.[^.]+$/, '.lrc');
       const lrcPath = path.join(musicDir, lrcFile);
       if (fs.existsSync(lrcPath)) {
-        try { lrcText = fs.readFileSync(lrcPath, 'utf8'); } catch {}
+        try { externalLrc = fs.readFileSync(lrcPath, 'utf8'); } catch {}
       }
+    }
+    const hasTimed = (s) => /\[\d+:\d+/.test(s);
+    let lrcText = externalLrc || embeddedLrc;
+    if (externalLrc && embeddedLrc && !hasTimed(externalLrc) && hasTimed(embeddedLrc)) {
+      lrcText = embeddedLrc;
     }
     playlist.push({
       title: override.title || meta.title,
