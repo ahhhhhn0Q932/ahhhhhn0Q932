@@ -78,13 +78,64 @@ const navHTML = navItems
     <meta property="og:image" content={new URL(withBase('/og-cover.svg'), Astro.site || 'https://ahhhhhn0Q932.github.io').href} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // 防闪白：首屏前确定深浅色
+      // 主题统一函数：localStorage 为唯一真值，首屏防闪白与每次页面切换都走这里
       (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-        } catch (e) {}
+        window.__applyTheme = function (dark, persist) {
+          var isDark = !!dark;
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          if (persist) {
+            try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+          }
+          var wp = document.getElementById('siteWallpaper');
+          if (wp) {
+            var url = isDark ? wp.getAttribute('data-dark') : wp.getAttribute('data-light');
+            if (url) wp.style.backgroundImage = "url('" + url + "')";
+          }
+          // 同步顶部手机按钮图标与底部文字
+          var label = isDark ? '☀️ 浅色模式（点击切换）' : '🌙 深色模式（点击切换）';
+          document.querySelectorAll('#themeLabelText').forEach(function (el) { el.textContent = label; });
+          var btnMob = document.getElementById('themeBtnMobile');
+          if (btnMob) btnMob.textContent = isDark ? '☀️' : '🌙';
+          document.querySelectorAll('#themeBtnDrawer').forEach(function (el) { el.textContent = label; });
+        };
+
+        window.__getStoredTheme = function () {
+          var saved = null;
+          try { saved = localStorage.getItem('theme'); } catch (e) {}
+          if (saved === 'dark') return true;
+          if (saved === 'light') return false;
+          return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        };
+
+        // 首屏立即生效，防止闪白
+        window.__applyTheme(window.__getStoredTheme(), false);
+
+        // 每次页面切换时：在 DOM 替换后、绘制前强制保持主题（监听 bubble + capture 双保险）
+        function onSwapKeepTheme(e) {
+          // 若是 ClientRouter 即将替换的新文档，也提前把 data-theme 写到新文档的 html 上
+          var newDoc = e.detail && e.detail.newDocument;
+          if (newDoc && newDoc.documentElement) {
+            var dark = window.__getStoredTheme();
+            newDoc.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            newDoc.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          }
+        }
+        document.addEventListener('astro:before-preparation', onSwapKeepTheme);
+        document.addEventListener('astro:before-swap', function (e) {
+          var dark = window.__getStoredTheme();
+          if (e.newDocument && e.newDocument.documentElement) {
+            e.newDocument.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            e.newDocument.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+          }
+          // 替换完成后下一帧立即应用（覆盖壁纸背景图与按钮文案）
+          requestAnimationFrame(function () {
+            window.__applyTheme(window.__getStoredTheme(), false);
+          });
+        });
+        document.addEventListener('astro:page-load', function () {
+          window.__applyTheme(window.__getStoredTheme(), false);
+        });
       })();
     </script>
     <ClientRouter />
@@ -165,17 +216,12 @@ const navHTML = navItems
         if (window.__siteNavBound) return;
         window.__siteNavBound = true;
 
-        function applyTheme(dark) {
-          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-          try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-          var wp = document.getElementById('siteWallpaper');
-          if (wp) wp.style.backgroundImage = "url('" + (dark ? wp.getAttribute('data-dark') : wp.getAttribute('data-light')) + "')";
-        }
-        // 首屏同步一次壁纸
-        applyTheme(document.documentElement.dataset.theme === 'dark');
         document.addEventListener('click', function (e) {
           var t = e.target.closest && e.target.closest('#themeBtnMobile, #themeBtnDesktop, #themeBtnDrawer');
-          if (t) applyTheme(document.documentElement.dataset.theme !== 'dark');
+          if (t) {
+            var nextDark = document.documentElement.dataset.theme !== 'dark';
+            window.__applyTheme(nextDark, true);
+          }
 
           var menu = e.target.closest && e.target.closest('#menuBtn');
           var mask = document.getElementById('navDrawerMask');
