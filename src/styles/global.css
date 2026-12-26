@@ -117,7 +117,7 @@ img {
   position: absolute;
   inset: 0;
   /* 浅色模式加一层白色薄纱让整体更透亮，深色模式只加极薄一层 */
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 :root[data-theme="dark"] .wallpaper::after {
@@ -126,9 +126,9 @@ img {
 
 /* ---------- Win11 材质工具类 ---------- */
 :root {
-  --surface: rgba(255, 255, 255, 0.62);
-  --surface-strong: rgba(255, 255, 255, 0.88);
-  --border-subtle: rgba(255, 255, 255, 0.85);
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.88);
 }
 .mica {
   background: var(--surface);
