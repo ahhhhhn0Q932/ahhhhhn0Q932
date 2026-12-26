@@ -671,22 +671,63 @@ img {
   border-radius: 0 8px 8px 0;
   color: var(--text-secondary);
 }
+/* 行内代码：跟随当前主题（注意排除 pre 里面的 code） */
 .prose code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
-  background: var(--surface-subtle);
+  font-size: 0.89em;
+  background: rgba(37, 99, 235, 0.09);
+  color: #1d4ed8;
   padding: 2px 6px;
   border-radius: 5px;
+  word-break: break-word;
 }
+:root[data-theme="dark"] .prose code {
+  background: rgba(96, 165, 250, 0.15);
+  color: #93c5fd;
+}
+.prose pre code,
+.prose pre code span {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  word-break: normal !important;
+}
+
+/* Shiki 代码块：覆盖内联浅色样式，浅色模式清爽浅灰底 + 深色模式深靛蓝底 */
 .prose pre {
-  background: rgba(15, 23, 42, 0.94);
-  color: #e2e8f0;
+  background: #f6f8fa !important;
+  color: #1f2328 !important;
+  background-color: #f6f8fa !important;
   padding: 16px 18px;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
   overflow-x: auto;
-  font-size: 13.5px;
+  font-size: 13px;
+  line-height: 1.65;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
-.prose pre code { background: transparent; padding: 0; color: inherit; }
+.prose pre.astro-code {
+  background: #f6f8fa !important;
+  background-color: #f6f8fa !important;
+  color: #1f2328 !important;
+}
+:root[data-theme="dark"] .prose pre,
+:root[data-theme="dark"] .prose pre.astro-code {
+  background: #1a2233 !important;
+  background-color: #1a2233 !important;
+  color: #dbe4f3 !important;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: none;
+}
+:root[data-theme="dark"] .prose pre code {
+  color: #dbe4f3 !important;
+}
+
+/* 让 Shiki 双主题 token 在深色模式切换为各自的 --shiki-dark 色值（!important 压过内联 color） */
+:root[data-theme="dark"] .prose pre code span,
+:root[data-theme="dark"] .prose pre code span[style*="--shiki-dark"] {
+  color: var(--shiki-dark) !important;
+}
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose img, .wiki-embed { border-radius: 10px; margin: 10px 0; box-shadow: var(--shadow-card); }
 .prose hr { border: 0; border-top: 1px solid var(--border-line); margin: 2em 0; }

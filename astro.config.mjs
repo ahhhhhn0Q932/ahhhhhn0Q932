@@ -89,7 +89,8 @@ export default defineConfig({
       [rehypeKatex, { strict: false }],
     ],
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+      wrap: true,
     },
   },
 });
