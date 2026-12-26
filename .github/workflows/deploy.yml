@@ -23,20 +23,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Build with Astro (includes asset sync)
-        run: npm run build
+        run: pnpm build
 
       - name: Ensure .nojekyll
         run: touch dist/.nojekyll
@@ -45,6 +50,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+        # 原仓库名不是 .github.io 时，访问地址自动为 https://<用户名>.github.io/<仓库名>/
 
   deploy:
     environment:
