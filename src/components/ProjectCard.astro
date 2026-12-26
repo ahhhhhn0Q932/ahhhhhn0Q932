@@ -3,32 +3,48 @@ import { withBase, withBaseUrl } from '../utils/path';
 
 interface Props {
   project: {
+    id?: string;
     title: string;
     status: string;
     image: string;
     desc: string;
     url: string;
     tags: string[];
+    detail?: string;
+    extraImages?: { src: string; caption: string }[];
   };
 }
 const { project: p } = Astro.props;
 const isExternal = /^https?:\/\//.test(p.url);
-const resolvedUrl = withBaseUrl(p.url);
+const resolvedUrl = p.url ? withBaseUrl(p.url) : '';
+const hasDetail = Boolean(p.detail && p.detail.trim());
 ---
 
 <div class="card project-card">
-  <img class="project-thumb" src={withBase(p.image)} alt={p.title} loading="lazy" />
+  <img class="project-thumb" src={withBase(p.image)} alt={p.title} loading="lazy" style="object-fit: cover; max-height: 230px;" />
   <div class="project-body">
     <div class="project-top">
       <h3 class="project-title">{p.title}</h3>
-      <span class="badge">{p.status}</span>
+      <span class="badge" style={p.status.includes('延期') ? 'background:rgba(234,88,12,0.16);color:#fb923c;border-color:rgba(234,88,12,0.35)' : ''}>{p.status}</span>
     </div>
     <p class="project-desc">{p.desc}</p>
     <div class="tag-row">{p.tags.map((t) => <span class="tag">{t}</span>)}</div>
-    {p.url && (
-      <a class="btn" href={resolvedUrl} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}>
-        {isExternal ? '查看详情 ↗' : '查看作品 →'}
-      </a>
-    )}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      {hasDetail && (
+        <button
+          type="button"
+          class="btn project-detail-btn"
+          data-title={p.title}
+          data-detail={p.detail}
+          data-cover={withBase(p.image)}
+          data-images={p.extraImages ? JSON.stringify(p.extraImages.map((im) => ({ src: withBase(im.src), caption: im.caption }))) : '[]'}
+        >项目详情</button>
+      )}
+      {p.url && (
+        <a class="btn btn-primary" href={resolvedUrl} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}>
+          {isExternal ? '前往查看 ↗' : '查看作品 →'}
+        </a>
+      )}
+    </div>
   </div>
 </div>

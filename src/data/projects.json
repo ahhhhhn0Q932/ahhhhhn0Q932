@@ -1,28 +1,61 @@
 [
   {
-    "title": "班级网页",
-    "status": "已完成 / 使用中",
-    "image": "/projects/class-web.svg",
-    "desc": "为班级制作的网页项目，把常用信息与通知整合在一起。（可在 src/data/projects.json 中替换链接与介绍）",
+    "id": "class-web",
+    "title": "班级网页 · 我们的小屋",
+    "status": "已上线 / 班级使用中",
+    "image": "/projects/class-web-home.webp",
+    "desc": "为高三(4)班打造的班级日常管理网页「我们的小屋」：仪表盘、作业、请假、提醒、日志、课表与大屏模式集中在一个页面，支持访客 / 管理员 / 班级大屏三种身份登录。",
+    "url": "https://g3-4.github.io/g3-4/",
+    "tags": [
+      "HTML/CSS/JS",
+      "Supabase",
+      "GitHub Pages",
+      "班级工具"
+    ],
+    "detail": "「高三(4)班 · 我们的小屋」是我们班的班级管理网站，地址 https://g3-4.github.io/g3-4/ ，源码开源在 github.com/g3-4/g3-4 。\n\n▸ 技术架构：整个应用源码就是一个单文件 index.html（原生 HTML/CSS/JS，无需前端构建），部署在 GitHub Pages 上开箱即用；同时提供打包好的 Windows 便携版（pywebview）和 Android 版（Capacitor）。\n\n▸ 身份与权限：登录界面分为「访客进入 / 管理员进入 / 班级大屏」三个入口。访客可以查看总览和日志、登记请假、用工具箱、提交反馈；管理员拥有全部修改权限。\n\n▸ 核心功能：仪表盘（高考倒计时、实时北京时间与课堂时钟、今日课表、生日提醒与激励语句）、今日总览（按科目分组录入作业 + 月历历史回看 + 投屏专用显示模式）、请假登记与销假、每日提醒、班级日志、调课与课表、随机点名。\n\n▸ 数据与云端同步：默认存在浏览器本地（localStorage），也可以接入 Supabase 云端数据库做多设备实时同步（按 id 合并、删除走墓碑、异常自动回滚快照）。\n\n（截图为你提供的访客模式首页，已裁去浏览器边框并对同学姓名与生日做了隐私遮盖。）"
+  },
+  {
+    "id": "personal-nas",
+    "title": "个人 NAS · 旧手机改造计划",
+    "status": "持续运行中",
+    "image": "/projects/nas-cover.webp",
+    "desc": "把淘汰的旧手机拆掉屏幕当低功耗服务器：通过 scrcpy 远程控制 + Alist 文件管理挂载 + Astral 异地组网，搭出属于自己的 NAS。",
     "url": "",
     "tags": [
-      "HTML/CSS",
-      "网页"
+      "旧手机利用",
+      "scrcpy",
+      "Alist",
+      "Astral 组网"
+    ],
+    "detail": "这台「个人 NAS」是用旧手机改造出来的低功耗私有存储方案：不买昂贵的成品 NAS 硬件，把闲置手机发挥余热。\n\n▸ 硬件形态：图 1 是拆掉后盖的旧手机实拍（贴着散热位置、直接放在桌面供电长时间运行），没有屏幕也照样干活。\n\n▸ 软件与控制链路：\n1）scrcpy 远程控制：通过 scrcpy 把手机的屏幕画面实时投到电脑上进行点击和设置管理，无需给手机接显示器；\n2）Alist 接管存储与文件服务：用 Alist 作为文件管理与 WebDAV/挂载服务核心，把本地目录和网盘统一聚合管理、提供网页访问与挂载入口；\n3）Astral 异地组网：图 2 是手机端 Astral 客户端的「NAS专用连接」房间——用 Astral 把家里的 NAS 手机（图里的 ahhhhhnServer）、电脑（ahhhhhnASUS）、随身手机（ahhhhhnPhone）和 Debian 服务器拉进同一个虚拟局域网。从截图能看到设备之间走的是「直连」（延迟 47ms～86ms，丢包 0.0%），在外面用手机也能像在家一样直接访问 NAS 服务。\n\n▸ 安全说明：个人 NAS 仅作记录展示，不提供公网直连入口；访问需要先加入 Astral 的指定组网房间，保护个人数据与家庭网络安全。",
+    "extraImages": [
+      {
+        "src": "/projects/nas-phone.webp",
+        "caption": "拆掉后盖的旧手机：低功耗 7×24 小时 NAS 本体"
+      },
+      {
+        "src": "/projects/nas-astral.webp",
+        "caption": "手机端 Astral「NAS专用连接」房间：设备间已直连互通（延迟 47–86ms，0% 丢包）"
+      }
     ]
   },
   {
-    "title": "个人 NAS",
-    "status": "折腾记录",
-    "image": "/projects/nas.svg",
-    "desc": "用闲置设备搭建自己的网络存储与远程访问方案，研究局域网组网和跨端访问。（不公开家庭网络地址）",
-    "url": "",
+    "id": "project-ladder",
+    "title": "ToDo · Project Ladder（阶梯计划）",
+    "status": "⚠️ 无限期延期（电脑故障）",
+    "image": "/projects/todo.svg",
+    "desc": "C#/.NET 8 编写的跨端待办软件（计划支持 Android + Windows）。核心共享层、SQLite 持久化与命令行 MVP 已完成——但因电脑故障，项目目前无限期延期。",
+    "url": "https://github.com/ahhhhhn0Q932/Project-Ladder",
     "tags": [
-      "NAS",
-      "组网",
-      "旧设备利用"
-    ]
+      "C# / .NET 8",
+      "SQLite",
+      "跨端待办",
+      "无限期延期"
+    ],
+    "detail": "Project Ladder（「阶梯计划」）是一个个人自用的跨端待办软件构想，目标平台为 Android + Windows（原技术路线考虑 .NET MAUI 复用核心共享层），希望像爬台阶一样把大目标拆成可执行的一级级小台阶。\n\n▸ 已完成的部分（代码都在仓库里）：\n• 平台无关的核心共享层（Core）：TaskService 领域模型、任务校验器、四象限（紧急/重要程度显式映射）、每日/每周/每月/每年及月末夹取的复杂重复规则；\n• 数据层（Data）：SQLite 仓储（WAL 模式、事务迁移）、回收站软删除（30 天后可清理）、JSON 预检导入导出、数据库备份与恢复；\n• 可运行的命令行原型（ladder CLI）以及单元测试项目（Core.Tests / Data.Tests）。\n\n▸ 项目现状与延期原因：\n**由于开发用电脑出现故障（硬件损坏），Windows 端的开发与 MAUI 界面适配被迫中断，本项目目前已进入无限期延期状态。** 目前仅完成了阶段 1 的共享层与 CLI 原型，UI 界面（阶段 2）和云端同步（阶段 3）均尚未开始。仓库作为阶段成果完整保留归档，未来若条件允许或有新设备再继续推进。"
   },
   {
+    "id": "drawings",
     "title": "绘图作品",
     "status": "已收录 3 幅",
     "image": "/projects/drawings/j35-f175.webp",
@@ -32,18 +65,7 @@
       "手绘",
       "战机与赛车",
       "持续更新"
-    ]
-  },
-  {
-    "title": "ToDo · Project-Ladder",
-    "status": "开发中",
-    "image": "/projects/todo.svg",
-    "desc": "“阶梯计划”跨端待办软件：把大目标拆成一级级台阶。已实现 C# 共享层、命令行原型、四象限、重复规则与 SQLite 持久化。",
-    "url": "https://github.com/ahhhhhn0Q932/Project-Ladder",
-    "tags": [
-      "C#",
-      ".NET 8",
-      "SQLite"
-    ]
+    ],
+    "detail": ""
   }
 ]

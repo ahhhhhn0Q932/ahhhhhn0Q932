@@ -207,6 +207,130 @@ const navHTML = navItems
     <!-- 移动端大纲抽屉 -->
     {toc && <TocDrawer fabLabel={tocLabel} />}
 
+
+  <!-- 项目详情弹窗 -->
+  <div class="modal-mask" id="projectModal" transition:persist role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-card" style="max-width:760px;max-height:86vh;overflow-y:auto">
+      <div class="modal-head">
+        <h3 class="modal-title" id="projectModalTitle">项目详情</h3>
+        <button class="btn" id="projectModalClose" aria-label="关闭">✕</button>
+      </div>
+      <div id="projectModalBody" class="prose" style="font-size:14.5px;line-height:1.8;color:var(--text-secondary)"></div>
+      <div id="projectModalGallery" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="section-head" id="drawings" style="scroll-margin-top:90px">
+    <h2>🎨 绘画作品</h2>
+    <span class="muted small">{drawings.length} 幅 · 点击查看大图与介绍</span>
+  </div>
+
+  <div class="project-grid">
+    {drawings.map((d) => (
+      <button
+        class="card project-card drawing-item"
+        type="button"
+        data-full={withBase(`/projects/drawings/${d.file}`)}
+        data-cap={d.title}
+        data-detail={d.detail}
+        style="text-align:left;cursor:zoom-in;padding:0;color:var(--text-primary)"
+      >
+        <img class="project-thumb" src={withBase(`/projects/drawings/${d.file}`)} alt={d.title} loading="lazy" style="background:#fff;object-fit:contain" />
+        <div class="project-body">
+          <h3 class="project-title" style="font-size:16.5px">{d.title}</h3>
+          <p class="project-desc">{d.caption}</p>
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <div class="lightbox" id="drawingLightbox" role="dialog" aria-modal="true" aria-label="绘画作品预览">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="drawingLightboxImg" src="" alt="" style="max-height:68vh;background:#fff" />
+      <div class="lightbox-cap" id="drawingLightboxCap" style="font-weight:600;font-size:16px;margin-top:14px"></div>
+      <div class="lightbox-cap" id="drawingLightboxDetail" style="font-size:13.5px;color:#cbd5e1;max-width:780px;margin:8px auto 0;line-height:1.75;white-space:pre-line;max-height:22vh;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const lb = document.getElementById('drawingLightbox');
+      const img = document.getElementById('drawingLightboxImg') as HTMLImageElement | null;
+      const cap = document.getElementById('drawingLightboxCap');
+      const detail = document.getElementById('drawingLightboxDetail');
+      if (!lb || !img || !cap || !detail) return;
+      document.querySelectorAll<HTMLElement>('.drawing-item').forEach((item) => {
+        if (item.dataset.lbBound === '1') return;
+        item.dataset.lbBound = '1';
+        item.addEventListener('click', () => {
+          img.src = item.dataset.full || '';
+          img.alt = item.dataset.cap || '';
+          cap.textContent = item.dataset.cap || '';
+          detail.textContent = item.dataset.detail || '';
+          lb.classList.add('open');
+        });
+      });
+      if (lb.dataset.lbBound !== '1') {
+        lb.dataset.lbBound = '1';
+        lb.addEventListener('click', (e) => {
+          if (e.target === lb || (e.target as HTMLElement).classList.contains('lightbox-inner')) lb.classList.remove('open');
+        });
+      }
+    });
+  </script>
+
+<script is:inline data-astro-rerun>
+  (function initProjectModal() {
+    var modal = document.getElementById('projectModal');
+    var titleEl = document.getElementById('projectModalTitle');
+    var bodyEl = document.getElementById('projectModalBody');
+    var galEl = document.getElementById('projectModalGallery');
+    var closeBtn = document.getElementById('projectModalClose');
+    if (!modal || !closeBtn || modal.dataset.inited === '1') return;
+    modal.dataset.inited = '1';
+    function close() { modal.classList.remove('open'); }
+    closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.querySelectorAll('.project-detail-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        titleEl.textContent = btn.getAttribute('data-title') || '项目详情';
+        var text = btn.getAttribute('data-detail') || '';
+        bodyEl.innerHTML = '';
+        text.split(/\n\n+/).forEach(function (para) {
+          if (!para.trim()) return;
+          var p = document.createElement('p');
+          p.style.whiteSpace = 'pre-line';
+          p.style.margin = '0 0 12px';
+          p.textContent = para.replace(/\*\*(.+?)\*\*/g, '$1');
+          bodyEl.appendChild(p);
+        });
+        galEl.innerHTML = '';
+        try {
+          var imgs = JSON.parse(btn.getAttribute('data-images') || '[]');
+          imgs.forEach(function (im) {
+            var wrap = document.createElement('figure');
+            wrap.style.cssText = 'margin:0;flex:1 1 240px;max-width:340px;text-align:center';
+            var img = document.createElement('img');
+            img.src = im.src;
+            img.alt = im.caption || '';
+            img.style.cssText = 'width:100%;border-radius:12px;border:1px solid var(--border-line);background:#fff';
+            var cap = document.createElement('figcaption');
+            cap.className = 'muted small';
+            cap.style.marginTop = '6px';
+            cap.textContent = im.caption || '';
+            wrap.appendChild(img);
+            wrap.appendChild(cap);
+            galEl.appendChild(wrap);
+          });
+        } catch (e) {}
+        modal.classList.add('open');
+      });
+    });
+  })();
+</script>
+
+
     <!-- 全局悬浮音乐播放器（transition:persist 保证切页不断歌） -->
     <div id="globalPlayerMount" transition:persist>
       <MusicPlayer tracks={playlist} />
