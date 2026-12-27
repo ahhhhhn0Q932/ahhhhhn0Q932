@@ -41,18 +41,18 @@
   },
   {
     "id": "project-ladder",
-    "title": "ToDo · Project Ladder（阶梯计划）",
-    "status": "⚠️ 无限期延期（电脑故障）",
+    "title": "Project Ladder · 阶梯计划",
+    "status": "开发中 · 纯手机端推进",
     "image": "/projects/todo.svg",
-    "desc": "C#/.NET 8 编写的跨端待办软件（计划支持 Android + Windows）。核心共享层、SQLite 持久化与命令行 MVP 已完成——但因电脑故障，项目目前无限期延期。",
+    "desc": "C#/.NET 8 编写的跨端待办软件（计划支持 Android + Windows），按四象限与阶梯拆解组织任务。电脑故障后改为纯手机写代码，通过 GitHub Actions 云端编译安装包。",
     "url": "https://github.com/ahhhhhn0Q932/Project-Ladder",
     "tags": [
       "C# / .NET 8",
+      ".NET MAUI",
       "SQLite",
-      "跨端待办",
-      "无限期延期"
+      "手机端开发"
     ],
-    "detail": "Project Ladder（「阶梯计划」）是一个个人自用的跨端待办软件构想，目标平台为 Android + Windows（原技术路线考虑 .NET MAUI 复用核心共享层），希望像爬台阶一样把大目标拆成可执行的一级级小台阶。\n\n▸ 已完成的部分（代码都在仓库里）：\n• 平台无关的核心共享层（Core）：TaskService 领域模型、任务校验器、四象限（紧急/重要程度显式映射）、每日/每周/每月/每年及月末夹取的复杂重复规则；\n• 数据层（Data）：SQLite 仓储（WAL 模式、事务迁移）、回收站软删除（30 天后可清理）、JSON 预检导入导出、数据库备份与恢复；\n• 可运行的命令行原型（ladder CLI）以及单元测试项目（Core.Tests / Data.Tests）。\n\n▸ 项目现状与延期原因：\n**由于开发用电脑出现故障（硬件损坏），Windows 端的开发与 MAUI 界面适配被迫中断，本项目目前已进入无限期延期状态。** 目前仅完成了阶段 1 的共享层与 CLI 原型，UI 界面（阶段 2）和云端同步（阶段 3）均尚未开始。仓库作为阶段成果完整保留归档，未来若条件允许或有新设备再继续推进。"
+    "detail": "Project Ladder（「阶梯计划」）是一个个人自用的跨端待办软件项目（目标平台 Android + Windows），理念是像爬台阶一样，把大目标拆解成一级级可以执行的小任务。\n\n▸ 仓库架构与设计要点（依据 README）：\n• 分层结构：Core（平台无关的领域模型、用例与重复规则）、Data（SQLite 持久化层）、Cli（ladder 命令行原型）、App（.NET MAUI 跨端界面，含主页、四象限、收集箱、回收站、设置与详情编辑）以及预留的 Sync / Api 层。\n• 时间语义严格分离：StartAt（计划开始）、DueAt（截止）、RemindAt（提醒）三个字段互不替代，时间以 UTC ISO-8601 加任务时区 ID 存储，按本地日历处理重复规则。\n• 四象限与回收站：任务按 Importance 显式映射四象限，除颜色外保留文字与图形标记；删除不直接抹掉，先进入回收站软删除。\n• 数据安全：所有写入统一经过 TaskValidator 与 TaskService 校验；JSON 导入先做预检再执行，覆盖导入前自动备份 SQLite 数据库。\n\n▸ 为什么变成纯手机开发（电脑故障后的手机路线）：\n原本是在电脑上开发的，后来开发用电脑出现故障损坏，没法再用桌面 IDE 和本机 MAUI 工具链。于是我把开发阵地搬到了手机上——在手机原生 Ubuntu（dsh-go 手机版）环境里用 .NET 8 SDK 编写 Core、Data 与 MAUI 界面代码，并在 /tmp 目录下运行 Core/Data 单元测试（绕开 /sdcard FUSE 存储无法加载原生 SQLite 库的限制）。\n\n▸ 云端编译流水线：\n由于 .NET MAUI 官方不为 linux-arm64（手机 CPU 架构）提供打包工作负载，手机上无法直接打出 APK 或 Windows 安装包。所以采用「手机写代码 → git push → GitHub Actions 云端编译 Android APK 与 Windows 包」的方式，编译产物作为调试测试包产出（Android 包为调试签名自用版本）。\n\n▸ 当前真实状态：项目仍处于早期开发与原型验证阶段。核心层、命令行原型与部分云端构建测试已能跑通，但界面细节、通知提醒与云同步等功能还在逐步打磨，尚未作为成熟成品发布。"
   },
   {
     "id": "drawings",
