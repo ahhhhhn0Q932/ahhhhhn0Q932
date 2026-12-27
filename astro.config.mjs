@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { remarkWikilinks } from './src/plugins/remark-wikilinks.mjs';
 import { remarkCallouts } from './src/plugins/remark-callouts.mjs';
+import { rehypeBasePaths } from './src/plugins/rehype-base-paths.mjs';
 
 // 默认仓库 ahhhhhn0Q932/ahhhhhn0Q932 对应 https://ahhhhhn0Q932.github.io/ahhhhhn0Q932/
 // 若以后把仓库改名为 ahhhhhn0Q932.github.io（或 fork 到 xxx.github.io），自动切换为根路径 /
@@ -86,6 +87,7 @@ export default defineConfig({
       ],
     ],
     rehypePlugins: [
+      [rehypeBasePaths, { base }],
       [rehypeKatex, { strict: false }],
     ],
     shikiConfig: {
