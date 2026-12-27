@@ -135,7 +135,6 @@ const navHTML = navItems
         });
         document.addEventListener('astro:page-load', function () {
           window.__applyTheme(window.__getStoredTheme(), false);
-          document.querySelectorAll('.brand-sub').forEach(function (el) { el.textContent = '致力于打造新的朋友圈空间'; });
         });
       })();
     </script>
@@ -168,7 +167,6 @@ const navHTML = navItems
             <img class="brand-avatar" src={withBase(site.avatar)} alt="头像" />
             <div>
               <div class="brand-name">{site.name}</div>
-              <div class="brand-sub">致力于打造新的朋友圈空间</div>
             </div>
           </a>
           <nav aria-label="主导航">
@@ -197,7 +195,6 @@ const navHTML = navItems
         <img class="brand-avatar" src={withBase(site.avatar)} alt="头像" />
         <div>
           <div class="brand-name">{site.name}</div>
-          <div class="brand-sub">致力于打造新的朋友圈空间</div>
         </div>
       </div>
       <div class="nav-list"><Fragment set:html={navHTML} /></div>
