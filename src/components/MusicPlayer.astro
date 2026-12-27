@@ -10,7 +10,12 @@ interface Track {
 interface Props {
   tracks: Track[];
 }
-const { tracks } = Astro.props;
+const PINNED_TRACKS = ['Sweden', 'Alpha', 'Minecraft', 'Haggstrom', 'Mice on Venus', 'Taswell'];
+const { tracks: rawTracks } = Astro.props;
+const tracks = [
+  ...PINNED_TRACKS.map((name) => rawTracks.find((t) => t.title.toLowerCase() === name.toLowerCase() && (t.artist || '').includes('C418'))).filter(Boolean),
+  ...rawTracks.filter((t) => !(PINNED_TRACKS.map(x=>x.toLowerCase()).includes(t.title.toLowerCase()) && (t.artist || '').includes('C418'))),
+];
 const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src: '' };
 ---
 

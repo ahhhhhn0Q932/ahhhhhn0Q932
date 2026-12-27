@@ -150,6 +150,9 @@ if (userTracks.length > 0) {
     }
     const hasTimed = (s) => /\[\d+:\d+/.test(s);
     let lrcText = externalLrc || embeddedLrc;
+    if (!lrcText && (meta.title.includes('Minecraft') || ['Sweden','Haggstrom','Mice on Venus','Alpha','Taswell'].some(n=>meta.title.includes(n)))) {
+      lrcText = '纯音乐 · 请欣赏\nC418 — Minecraft 原声音乐';
+    }
     if (externalLrc && embeddedLrc && !hasTimed(externalLrc) && hasTimed(embeddedLrc)) {
       lrcText = embeddedLrc;
     }
