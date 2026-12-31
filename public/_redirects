@@ -1,0 +1,6 @@
+# Cloudflare Pages 重定向规则：
+# 1) 旧 GitHub Pages 子路径的站内链接如果被访问，自动跳到 Cloudflare 根路径对应页面
+/ahhhhhn0Q932/* /:splat 301
+
+# 2) 尾斜杠：无斜杠目录请求统一补全（Cloudflare 默认会自动 308 补目录斜杠，这里保留兜底）
+# 说明：Astro trailingSlash: always，页面均以 / 结尾

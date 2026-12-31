@@ -8,12 +8,16 @@ import { remarkWikilinks } from './src/plugins/remark-wikilinks.mjs';
 import { remarkCallouts } from './src/plugins/remark-callouts.mjs';
 import { rehypeBasePaths } from './src/plugins/rehype-base-paths.mjs';
 
-// 默认仓库 ahhhhhn0Q932/ahhhhhn0Q932 对应 https://ahhhhhn0Q932.github.io/ahhhhhn0Q932/
-// 若以后把仓库改名为 ahhhhhn0Q932.github.io（或 fork 到 xxx.github.io），自动切换为根路径 /
+// 部署目标自动识别：
+// 1) GitHub Pages 的「项目仓库」网址是 https://<user>.github.io/<repo>/，需要 /ahhhhhn0Q932 前缀；
+// 2) GitHub Pages 的「<user>.github.io 仓库」以及 Cloudflare Pages / 其他根路径平台都不需要前缀。
+// 3) 也可用环境变量 SITE_BASE / SITE_URL 显式覆盖。
 const ghRepo = process.env.GITHUB_REPOSITORY || '';
 const isUserSiteRepo = ghRepo.toLowerCase().endsWith('.github.io') || ghRepo.toLowerCase().endsWith('/ahhhhhn0q932.github.io');
-const base = process.env.SITE_BASE || (isUserSiteRepo ? '/' : '/ahhhhhn0Q932');
-const site = process.env.SITE_URL || (isUserSiteRepo ? 'https://ahhhhhn0Q932.github.io' : 'https://ahhhhhn0Q932.github.io');
+// Cloudflare Pages 构建环境会注入 CF_PAGES=1，站点部署在域名根路径
+const isCloudflarePages = process.env.CF_PAGES === '1' || Boolean(process.env.CF_PAGES_BRANCH);
+const base = process.env.SITE_BASE || (isUserSiteRepo || isCloudflarePages ? '/' : '/ahhhhhn0Q932');
+const site = process.env.SITE_URL || 'https://ahhhhhn0Q932.github.io';
 
 // 扫描所有 Markdown 标题/文件名，供 Obsidian 风格 [[双链]] 跳转使用
 function collectPages() {

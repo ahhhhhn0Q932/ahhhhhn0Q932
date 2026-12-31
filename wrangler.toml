@@ -1,0 +1,5 @@
+# Cloudflare Pages 项目配置（可选，使用 dash.cloudflare.com 的 Git 集成时不需要本文件）
+# 仅在命令行 `npx wrangler pages deploy dist` 手动部署时使用。
+name = "ahhhhhn-site"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "dist"

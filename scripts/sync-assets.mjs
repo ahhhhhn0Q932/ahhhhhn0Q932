@@ -13,7 +13,9 @@ process.chdir(root);
 
 const ghRepo = (process.env.GITHUB_REPOSITORY || '').toLowerCase();
 const isUserSiteRepo = ghRepo.endsWith('.github.io');
-const base = (process.env.SITE_BASE || (isUserSiteRepo ? '' : '/ahhhhhn0Q932')).replace(/\/+$/, '');
+// Cloudflare Pages 构建环境（CF_PAGES=1）：站点在域名根路径，不需要 /ahhhhhn0Q932 前缀
+const isCloudflarePages = process.env.CF_PAGES === '1' || Boolean(process.env.CF_PAGES_BRANCH);
+const base = (process.env.SITE_BASE || (isUserSiteRepo || isCloudflarePages ? '' : '/ahhhhhn0Q932')).replace(/\/+$/, '');
 
 // ---------- 1. 音乐歌单与封面 ----------
 const musicDir = path.join(root, 'public', 'music');
