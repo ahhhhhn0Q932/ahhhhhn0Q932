@@ -827,7 +827,8 @@ img {
   background: var(--surface-subtle);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
 }
-.player.playing .player-cover { animation: coverSpin 24s linear infinite; border-radius: 50%; }
+/* 紧凑播放器小封面同样保持方圆形不变 */
+.player.playing .player-cover { border-radius: 10px; }
 @keyframes coverSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
 .player-info { flex: 1; min-width: 0; }
@@ -1116,7 +1117,12 @@ img {
   object-fit: cover;
   display: block;
 }
-.mp-fullscreen.playing .mp-fs-cover { animation: coverSpin 26s linear infinite; }
+/* 全屏封面不再整圈旋转（方块/方形封面会被转成菱形），改为轻微浮动呼吸 */
+.mp-fullscreen.playing .mp-fs-cover { animation: coverFloat 6s ease-in-out infinite; }
+@keyframes coverFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
 
 .mp-fs-meta { text-align: center; max-width: 100%; padding: 0 8px; }
 .mp-fs-title {
