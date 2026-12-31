@@ -1391,3 +1391,47 @@ html, body {
   .page-head { flex-wrap: wrap; }
   .page-head > div { flex: 1 1 100%; }
 }
+
+/* ---------- 游戏合集气泡弹窗列表 ---------- */
+.hobby-games-list {
+  flex-direction: column;
+  gap: 10px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.hobby-game-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle, rgba(120,140,180,0.08));
+  border: 1px solid var(--border-line);
+}
+.hobby-game-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.hobby-game-icon-wrap img {
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+}
+.hobby-game-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.hobby-game-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
