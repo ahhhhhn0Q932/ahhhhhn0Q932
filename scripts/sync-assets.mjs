@@ -189,6 +189,9 @@ if (userTracks.length > 0) {
 
 fs.mkdirSync(path.join(root, 'src', 'data'), { recursive: true });
 fs.writeFileSync(path.join(root, 'src', 'data', 'playlist.json'), JSON.stringify(playlist, null, 2) + '\n');
+// 同时导出精简 JSON 供前端异步加载（避免歌单与歌词内联进每个页面的 HTML）
+fs.mkdirSync(path.join(root, 'public', 'data'), { recursive: true });
+fs.writeFileSync(path.join(root, 'public', 'data', 'playlist.json'), JSON.stringify(playlist) + '\n');
 
 // ---------- 2. 精选图片（手动精选模式：只展示 photos.json 的 items 列表） ----------
 const photosDir = path.join(root, 'public', 'photos');

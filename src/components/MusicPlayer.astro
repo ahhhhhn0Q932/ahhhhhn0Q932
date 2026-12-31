@@ -10,6 +10,8 @@ interface Track {
 interface Props {
   tracks: Track[];
 }
+import { withBase } from '../utils/path';
+
 const PINNED_TRACKS = ['Sweden', 'Alpha', 'Minecraft', 'Haggstrom', 'Mice on Venus', 'Taswell'];
 const { tracks: rawTracks } = Astro.props;
 const tracks = [
@@ -19,7 +21,7 @@ const tracks = [
 const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src: '' };
 ---
 
-<div class="player" id="globalPlayer" data-tracks={JSON.stringify(tracks)}>
+<div class="player" id="globalPlayer" data-track-count={tracks.length} data-playlist-url={withBase('/data/playlist.json')}>
   <div class="player-top">
     <img class="player-cover" id="mpCover" src={initial.cover} alt="封面" />
     <div class="player-info" id="mpToggleList" style="cursor:pointer" title="点击打开全屏播放器（歌单与歌词）">
@@ -63,14 +65,7 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     </div>
   </div>
 
-  <div class="player-list" id="mpList">
-    {tracks.map((t, i) => (
-      <button class={`pl-item ${i === 0 ? 'active' : ''}`} data-index={i}>
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{t.title}</span>
-        <span class="muted small">{t.artist}</span>
-      </button>
-    ))}
-  </div>
+  <div class="player-list" id="mpList"></div>
 
   <audio id="mpAudio" preload="none" src={initial.src}></audio>
 </div>
@@ -136,18 +131,7 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
           <div class="mp-fs-lyrics-inner" id="mpFsLyrics"></div>
         </div>
 
-        <div class="mp-fs-playlist" id="mpFsListBox" role="tabpanel">
-          {tracks.map((t, i) => (
-            <button class={`mp-fs-track ${i === 0 ? 'active' : ''}`} data-index={i} type="button">
-              <img class="mp-fs-track-cover" src={t.cover} alt="" loading="lazy" />
-              <div class="mp-fs-track-info">
-                <div class="mp-fs-track-title">{t.title}</div>
-                <div class="mp-fs-track-artist">{t.artist}</div>
-              </div>
-              <span class="mp-fs-track-now">{i === 0 ? '♪' : ''}</span>
-            </button>
-          ))}
-        </div>
+        <div class="mp-fs-playlist" id="mpFsListBox" role="tabpanel"></div>
       </section>
     </div>
   </div>
@@ -158,11 +142,82 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
     if (window.__musicPlayerInited) return;
     window.__musicPlayerInited = true;
 
-    var box = document.getElementById('globalPlayer');
-    if (!box) return;
-    var tracks = [];
-    try { tracks = JSON.parse(box.getAttribute('data-tracks') || '[]'); } catch (e) {}
-    if (!tracks.length) return;
+    // 延迟到首屏空闲时再初始化播放器脚本，减少首屏阻塞
+    function start() {
+      if (start._done) return;
+      start._done = true;
+
+      var box = document.getElementById('globalPlayer');
+      if (!box) return;
+
+    var playlistUrl = box.getAttribute('data-playlist-url') || '/data/playlist.json';
+    fetch(playlistUrl)
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (data) {
+        var tracks = Array.isArray(data) ? data : [];
+        if (!tracks.length) return;
+
+        // 将 C418 六首置顶（与原 data-tracks 逻辑一致）
+        var PINNED = ['sweden', 'alpha', 'minecraft', 'haggstrom', 'mice on venus', 'taswell'];
+        var pinned = [], rest = [];
+        tracks.forEach(function (t) {
+          var isC418 = (t.artist || '').indexOf('C418') !== -1;
+          if (isC418 && PINNED.indexOf((t.title || '').toLowerCase()) !== -1) pinned.push(t);
+          else rest.push(t);
+        });
+        pinned.sort(function (a, b) { return PINNED.indexOf(a.title.toLowerCase()) - PINNED.indexOf(b.title.toLowerCase()); });
+        tracks = pinned.concat(rest);
+        boot(tracks);
+      })
+      .catch(function () {});
+
+    function boot(tracks) {
+
+    // 动态渲染歌单列表（异步数据）
+    (function renderLists() {
+      var listBox = document.getElementById('mpList');
+      var fsListBox = document.getElementById('mpFsListBox');
+      if (listBox) {
+        listBox.innerHTML = '';
+        tracks.forEach(function (t, i) {
+          var b = document.createElement('button');
+          b.className = 'pl-item' + (i === 0 ? ' active' : '');
+          b.setAttribute('data-index', String(i));
+          b.innerHTML = '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><span class="muted small"></span>';
+          b.children[0].textContent = t.title;
+          b.children[1].textContent = t.artist;
+          listBox.appendChild(b);
+        });
+      }
+      if (fsListBox) {
+        fsListBox.innerHTML = '';
+        tracks.forEach(function (t, i) {
+          var b = document.createElement('button');
+          b.className = 'mp-fs-track' + (i === 0 ? ' active' : '');
+          b.type = 'button';
+          b.setAttribute('data-index', String(i));
+          var img = document.createElement('img');
+          img.className = 'mp-fs-track-cover';
+          img.loading = 'lazy';
+          img.alt = '';
+          img.src = t.cover;
+          var info = document.createElement('div');
+          info.className = 'mp-fs-track-info';
+          var tt = document.createElement('div');
+          tt.className = 'mp-fs-track-title';
+          tt.textContent = t.title;
+          var ar = document.createElement('div');
+          ar.className = 'mp-fs-track-artist';
+          ar.textContent = t.artist;
+          info.appendChild(tt); info.appendChild(ar);
+          var now = document.createElement('span');
+          now.className = 'mp-fs-track-now';
+          now.textContent = i === 0 ? '♪' : '';
+          b.appendChild(img); b.appendChild(info); b.appendChild(now);
+          fsListBox.appendChild(b);
+        });
+      }
+    })();
 
     var audio = document.getElementById('mpAudio');
     var cover = document.getElementById('mpCover');
@@ -613,5 +668,14 @@ const initial = tracks[0] || { title: '暂无音乐', artist: '', cover: '', src
 
     window.addEventListener('beforeunload', saveState);
     document.addEventListener('visibilitychange', function () { if (document.hidden) saveState(); });
+      } // boot
+    } // start
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(start, { timeout: 2500 });
+    } else {
+      if (document.readyState === 'complete') setTimeout(start, 0);
+      else window.addEventListener('load', start);
+    }
   })();
 </script>

@@ -68,8 +68,10 @@ const navHTML = navItems
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" type="image/png" href={withBase('/favicon-48.png')} />
-    <link rel="apple-touch-icon" href={withBase('/avatar.png')} />
+    <link rel="apple-touch-icon" href={withBase('/avatar-180.png')} />
     <link rel="alternate" type="application/rss+xml" title="RSS" href={withBase('/rss.xml')} />
+    <link rel="preload" as="image" href={withBase('/avatar.webp')} />
+    <link rel="preload" as="image" href={withBase('/wallpaper-light.jpg')} media="(prefers-color-scheme: light)" />
     <!-- Open Graph 分享卡 -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
