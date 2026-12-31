@@ -1435,3 +1435,145 @@ html, body {
   line-height: 1.55;
   color: var(--text-secondary);
 }
+
+/* ---------- 手写信 / 散文信笺版式（.letter-paper） ---------- */
+.letter-page-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.letter-back-link {
+  display: inline-block;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+.letter-back-link:hover { color: var(--accent); }
+
+.letter-paper {
+  padding: 36px 46px 40px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 252, 245, 0.94), rgba(251, 247, 239, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 20px 50px rgba(40, 55, 90, 0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: relative;
+  overflow: hidden;
+}
+:root[data-theme="dark"] .letter-paper {
+  background: linear-gradient(165deg, rgba(30, 35, 50, 0.92), rgba(25, 30, 45, 0.9));
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.letter-letterhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-line);
+}
+.letter-head-tag { font-weight: 600; color: var(--accent); }
+
+.letter-header { text-align: center; margin: 26px 0 30px; }
+.letter-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+  color: var(--text-primary);
+}
+.letter-subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+.letter-divider {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  margin: 24px auto 0; max-width: 220px; color: var(--accent); opacity: 0.6;
+}
+.letter-divider span { flex: 1; height: 1px; background: currentColor; }
+.letter-divider i { font-style: normal; font-size: 12px; }
+
+.letter-body { font-size: 16.5px; line-height: 2.1; }
+.letter-body .letter-musing {
+  background: rgba(37, 99, 235, 0.06);
+  border: 0;
+  border-left: 3px solid rgba(37, 99, 235, 0.35);
+  padding: 14px 20px;
+  border-radius: 4px 14px 14px 4px;
+  font-size: 15px;
+  line-height: 1.85;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0 0 30px;
+}
+:root[data-theme="dark"] .letter-body .letter-musing { background: rgba(96, 165, 250, 0.08); }
+
+.letter-para {
+  margin: 0 0 26px !important;
+  text-align: justify;
+  color: var(--text-primary);
+  letter-spacing: 0.025em;
+  font-weight: 400;
+}
+
+.letter-signoff-box {
+  margin-top: 40px;
+  padding: 24px 26px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(120, 140, 180, 0.12);
+  text-align: right;
+}
+:root[data-theme="dark"] .letter-signoff-box { background: rgba(255, 255, 255, 0.04); border-color: rgba(255,255,255,0.08); }
+.letter-signoff-box p { margin: 0 !important; }
+.letter-signoff-start {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-text);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px !important;
+}
+.letter-signoff-en {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  margin-bottom: 18px !important;
+}
+.letter-signature {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+}
+
+.letter-seal { display: flex; justify-content: flex-end; margin-top: 26px; }
+.letter-stamp {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 1.5px solid rgba(220, 38, 38, 0.35);
+  color: rgba(220, 38, 38, 0.6);
+  transform: rotate(-12deg);
+  font-size: 10px; line-height: 1.1; letter-spacing: 0.04em; font-weight: 700;
+}
+:root[data-theme="dark"] .letter-stamp { border-color: rgba(248, 113, 113, 0.35); color: rgba(248, 113, 113, 0.6); }
+.stamp-arrow { font-size: 9px; line-height: 1; margin: 1px 0; }
+
+.letter-foot-tags { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+
+@media (max-width: 860px) {
+  .letter-paper { padding: 24px 22px 28px; border-radius: 18px; }
+  .letter-title { font-size: 26px; }
+  .letter-body { font-size: 16px; line-height: 2.0; }
+  .letter-body .letter-musing { font-size: 14.5px; padding: 12px 15px; margin-bottom: 24px; }
+  .letter-para { margin-bottom: 22px !important; }
+  .letter-signoff-box { padding: 18px 16px 16px; }
+  .letter-signoff-start { font-size: 16.5px; }
+}

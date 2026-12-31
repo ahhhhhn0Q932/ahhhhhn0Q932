@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ArticleView from '../../components/ArticleView.astro';
+import LetterView from '../../components/LetterView.astro';
 import { withBase } from '../../utils/path';
 
 export async function getStaticPaths() {
@@ -15,10 +16,14 @@ const { entry } = Astro.props;
 const { headings } = await import('astro:content').then(async (m) => m.render(entry));
 ---
 
-<ArticleView
-  entry={entry}
-  headings={headings}
-  activeNav="blog"
-  backHref={withBase('/blog/')}
-  backLabel="返回文章列表"
-/>
+{entry.data.letter ? (
+  <LetterView entry={entry} headings={headings} />
+) : (
+  <ArticleView
+    entry={entry}
+    headings={headings}
+    activeNav="blog"
+    backHref={withBase('/blog/')}
+    backLabel="返回文章列表"
+  />
+)}

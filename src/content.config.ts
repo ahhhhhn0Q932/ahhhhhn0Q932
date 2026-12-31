@@ -6,6 +6,7 @@ const baseSchema = z.object({
   description: z.string().optional(),
   date: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
+  letter: z.boolean().optional(),
 });
 
 const blog = defineCollection({

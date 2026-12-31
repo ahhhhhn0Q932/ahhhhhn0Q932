@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../utils/path';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const dateStr = entry.data.date ? formatDate(entry.data.date) : '';
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description} activeNav="blog" toc={false}>
+  <div class="letter-page-wrap">
+    <a class="letter-back-link" href={Astro.url.pathname.replace(/\/blog\/[^/]+\/?$/, '/blog/')}>← 返回文章列表</a>
+
+    <article class="letter-paper card" aria-label={entry.data.title}>
+      <!-- 信头装饰：日期与跨年标记 -->
+      <div class="letter-letterhead">
+        <span class="letter-head-tag">年终随笔 · 手札</span>
+        <span class="letter-head-date">{dateStr}</span>
+      </div>
+
+      <!-- 标题与副题 -->
+      <header class="letter-header">
+        <h1 class="letter-title">{entry.data.title}</h1>
+        {entry.data.description && <p class="letter-subtitle">{entry.data.description}</p>}
+        <div class="letter-divider" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      </header>
+
+      <!-- 正文（原封不动渲染，仅做版式美化） -->
+      <div class="letter-body prose" id="letterBody">
+        <Content />
+      </div>
+
+      <!-- 页脚印章装饰 -->
+      <footer class="letter-seal" aria-hidden="true">
+        <div class="letter-stamp">
+          <span class="stamp-year">2026</span>
+          <span class="stamp-arrow">↓</span>
+          <span class="stamp-year">2027</span>
+        </div>
+      </footer>
+    </article>
+
+    <div class="letter-foot-tags">
+      {entry.data.tags.map((t) => <span class="badge">{t}</span>)}
+    </div>
+  </div>
+
+  <script is:inline data-astro-rerun>
+    (function styleLetterContent() {
+      var root = document.getElementById('letterBody');
+      if (!root || root.dataset.letterStyled === '1') return;
+      root.dataset.letterStyled = '1';
+      var blocks = Array.from(root.children);
+      blocks.forEach(function (el) {
+        // 开头括号旁白块 → 信前独白样式
+        if (el.tagName === 'BLOCKQUOTE') {
+          el.classList.add('letter-musing');
+          return;
+        }
+        if (el.tagName === 'P') {
+          var txt = (el.textContent || '').trim();
+          // 最后三行：祝大家在... / 2027 will be... / 写于...
+          if (txt.indexOf('祝大家在2027') === 0) {
+            el.classList.add('letter-signoff-start');
+          } else if (txt === '2027 will be our year') {
+            el.classList.add('letter-signoff-en');
+          } else if (txt.indexOf('写于') === 0) {
+            el.classList.add('letter-signature');
+          } else {
+            el.classList.add('letter-para');
+          }
+        }
+      });
+      // 把连续的三个落款段落包进一个统一的落款容器，实现右对齐手写信效果
+      var signStart = root.querySelector('.letter-signoff-start');
+      if (signStart) {
+        var box = document.createElement('div');
+        box.className = 'letter-signoff-box';
+        root.insertBefore(box, signStart);
+        var cur = signStart;
+        for (var k = 0; k < 3 && cur; k++) {
+          var next = cur.nextElementSibling;
+          box.appendChild(cur);
+          cur = next;
+        }
+      }
+    })();
+  </script>
+</BaseLayout>
