@@ -41,18 +41,33 @@
   },
   {
     "id": "project-ladder",
-    "title": "Project Ladder · 阶梯计划",
-    "status": "开发中 · 纯手机端推进",
+    "title": "ProjectLadder · 阶梯计划",
+    "status": "阶段 2 完成 · 持续迭代",
     "image": "/projects/todo.svg",
-    "desc": "C#/.NET 8 编写的跨端待办软件（计划支持 Android + Windows），按四象限与阶梯拆解组织任务。电脑故障后改为纯手机写代码，通过 GitHub Actions 云端编译安装包。",
+    "desc": "C#/.NET MAUI 跨端待办软件（Android + Windows）。阶段 1「本地可用 MVP」与阶段 2「提醒可靠性与日历视图」均已完成并云端编译通过，APK 已通过 NuGet 分发；纯手机端开发。",
     "url": "https://github.com/ahhhhhn0Q932/Project-Ladder",
     "tags": [
       "C# / .NET 8",
       ".NET MAUI",
       "SQLite",
-      "手机端开发"
+      "纯手机开发"
     ],
-    "detail": "Project Ladder（「阶梯计划」）是一个个人自用的跨端待办软件项目（目标平台 Android + Windows），理念是像爬台阶一样，把大目标拆解成一级级可以执行的小任务。\n\n▸ 仓库架构与设计要点（依据 README）：\n• 分层结构：Core（平台无关的领域模型、用例与重复规则）、Data（SQLite 持久化层）、Cli（ladder 命令行原型）、App（.NET MAUI 跨端界面，含主页、四象限、收集箱、回收站、设置与详情编辑）以及预留的 Sync / Api 层。\n• 时间语义严格分离：StartAt（计划开始）、DueAt（截止）、RemindAt（提醒）三个字段互不替代，时间以 UTC ISO-8601 加任务时区 ID 存储，按本地日历处理重复规则。\n• 四象限与回收站：任务按 Importance 显式映射四象限，除颜色外保留文字与图形标记；删除不直接抹掉，先进入回收站软删除。\n• 数据安全：所有写入统一经过 TaskValidator 与 TaskService 校验；JSON 导入先做预检再执行，覆盖导入前自动备份 SQLite 数据库。\n\n▸ 为什么变成纯手机开发（电脑故障后的手机路线）：\n原本是在电脑上开发的，后来开发用电脑出现故障损坏，没法再用桌面 IDE 和本机 MAUI 工具链。于是我把开发阵地搬到了手机上——在手机原生 Ubuntu（dsh-go 手机版）环境里用 .NET 8 SDK 编写 Core、Data 与 MAUI 界面代码，并在 /tmp 目录下运行 Core/Data 单元测试（绕开 /sdcard FUSE 存储无法加载原生 SQLite 库的限制）。\n\n▸ 云端编译流水线：\n由于 .NET MAUI 官方不为 linux-arm64（手机 CPU 架构）提供打包工作负载，手机上无法直接打出 APK 或 Windows 安装包。所以采用「手机写代码 → git push → GitHub Actions 云端编译 Android APK 与 Windows 包」的方式，编译产物作为调试测试包产出（Android 包为调试签名自用版本）。\n\n▸ 当前真实状态：项目仍处于早期开发与原型验证阶段。核心层、命令行原型与部分云端构建测试已能跑通，但界面细节、通知提醒与云同步等功能还在逐步打磨，尚未作为成熟成品发布。"
+    "detail": "ProjectLadder（「阶梯计划」）是个人自用的跨端待办软件，目标平台 Android + Windows，理念是像爬台阶一样把大目标拆成一级级可执行的小任务。开发方式很特别：电脑故障后全程在手机原生 Ubuntu 里写代码跑测试，MAUI 的 APK 与 Windows 包通过 GitHub Actions 云端编译。\n\n▸ 架构分层（依据仓库 README）：\n• Core：平台无关的领域模型、任务校验（TaskValidator/TaskService）、收集箱（InboxService）、重复规则引擎（每日/每周多选/每月/每年 + 间隔，月末夹取、夏令时保持墙上时间）、ViewModel 层。\n• Data：SQLite 仓储（WAL + 外键 + 顺序迁移）、回收站软删除（30 天）、JSON 预检导入导出、备份恢复。\n• Cli：ladder 命令行原型；App：MAUI 双端 UI（玻璃质感深色风 + 侧栏 + 分组图标卡）。\n\n▸ 已完成里程碑：\n• 阶段 1「本地可用 MVP」：共享层 + 命令行原型 + 收集箱 + 四象限 + 回收站，单元测试 80+ 项通过。\n• 阶段 2「提醒可靠性与日历视图」（2026-12-31 夜 → 2027-01-01 凌晨）：提醒链路（AlarmManager + 开机/启动重建 + 通知去重防重复）、重复任务「仅本次 / 整个系列」完成交互、月历视图（重要性色点 + 选中日任务列表）、只读时间轴、错过提醒处理（启动时补弹）、设置页时区说明。109 项单元测试全部通过，CI 三任务（test-core / build-android / build-windows）全绿，APK 通过 NuGet CDN 分发（最新 1.0.52+，MS ToDo 风格重复弹层、日历独立底部 Tab）。\n\n▸ 已知问题（留档待修）：点日历日期跳回任务页（局部刷新方案已设计）、收集抽屉偶发透明（改不透明实体卡方案已定）、重复弹窗应挂整页浮层。\n\n▸ 下一步：阶段 3 单后端云同步（src/Sync 预留位）。"
+  },
+  {
+    "id": "mc-mods",
+    "title": "MinecraftModPile · MC 模组开发合集",
+    "status": "持续开发中",
+    "image": "/hobbies/grass-block.png",
+    "desc": "个人 Minecraft 模组开发合集仓库，按类别组织（辅助/优化/科技/魔法/世界与生物等 11 类）。首发模组：OreOutline Xray 矿石线框透视（Fabric 1.20.1）。",
+    "url": "https://github.com/ahhhhhn0Q932/MinecraftModPile",
+    "tags": [
+      "Minecraft",
+      "Fabric 1.20.1",
+      "Java",
+      "模组开发"
+    ],
+    "detail": "MinecraftModPile 是我的 Minecraft 模组开发合集仓库，按「Mod 类别 → 具体 Mod 文件夹」组织，分类参考 MC 百科的模组元素定义并结合实际开发调整（优化单列、魔改与前置库拆分），共 11 个类别目录：辅助功能、优化、实用工具、冒险与战斗、科技、魔法、世界与生物、农业与食物、装饰与美化、魔改定制、前置库。\n\n▸ 首发模组：OreOutline Xray（矿石线框透视）\n• 目标版本：Minecraft 1.20.1 · Fabric 加载器 · 渲染兼容 Sodium 0.5.x（未装 Sodium 也能跑）。\n• 一键开关（默认 V 键），三种搜索模式：\n  ① 传统扫描（SCAN）：调色板预判 + 主线程按 tick 预算逐区块扫描，结果按区块缓存；\n  ② 种子反推（SEED）：按世界种子复刻原版矿脉生成算法（ChunkRandom 种子派生、放置修饰器链、OreFeature 椭球矿脉、远古残骸散布），预测尚未加载区块的矿石；\n  ③ 混合（HYBRID，默认）：已加载区块真实扫描 + 未加载区块种子预测，挖掉即时消框 + 墓碑黑名单防回显。\n• 渲染：每方块四棱柱描边 + 低透明填充，关闭深度测试隔墙可见；按区块合并 VBO、视锥剔除、只用原版着色器。\n• 配套：ModMenu 图形设置（装 Cloth Config 有五页签完整设置）、/oox 命令全家桶（模式切换、手动种子、半径、透明度、HUD）、左上角 HUD。\n• 诚实声明：种子预测不模拟洞穴雕刻（埋藏矿可能有出入）、结构内嵌矿未模拟、多人非默认世界类型自动回退纯扫描；代码按 1.20.1 反编译源核对，建议先在单人测试世界验证。\n\n▸ 仓库规范：每个 Mod 目录含 README、独立可构建工程与 docs/ 设计文档；编译产物不提交。jar 发布在模组目录 releases/ 下（当前 ore-outline-xray 0.1.7）。"
   },
   {
     "id": "drawings",
